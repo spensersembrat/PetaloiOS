@@ -1,0 +1,7 @@
+// Petalo — Release.xcconfig
+#include "Shared.xcconfig"
+
+// Release builds expect real keys, injected at CI time via Xcode Cloud
+// environment variables (Tech §14). Until configure() can succeed, the
+// related services silently no-op, so the app still builds + ships — it just
+// won't show paywalls or report telemetry until keys are wired.

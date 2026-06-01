@@ -1,0 +1,20 @@
+{
+  "Version": 1.0,
+  "Metadata": {
+    "Project": "Petalo",
+    "Description": "shed_tick — short dry click. Tech §6.2. 5-tile shed scale picker (S-LOG-01).",
+    "Author": "Petalo"
+  },
+  "Pattern": [
+    {
+      "Event": {
+        "Time": 0.0,
+        "EventType": "HapticTransient",
+        "EventParameters": [
+          { "ParameterID": "HapticIntensity", "ParameterValue": 0.35 },
+          { "ParameterID": "HapticSharpness", "ParameterValue": 0.85 }
+        ]
+      }
+    }
+  ]
+}

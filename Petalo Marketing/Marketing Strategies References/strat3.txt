@@ -1,0 +1,271 @@
+https://x.com/MikelCobian/status/2056298325628870925
+
+This is the missing piece of the process I explained a few days ago for working the US TikTok market. I will describe how I automate my content in the most agnostic way possible, so anyone can adapt the system to their own project. Take this as if I were talking to a friend who wanted to get into TikTok seriously and had no idea about how to do it.
+The important part, as I have mentioned before, is that the niche must already be well identified during the TikTok warm-up part. If you did that correctly, your account should now be feeding you the kind of content your target audience already consumes. That means you should also have a decent collection of proven content to analyze and reuse.
+
+Why Slideshows
+Right now, two formats are performing especially well on TikTok:
+→ short videos
+→ slideshows
+Slideshows are particularly interesting because they force a higher level of attention from the user. If the hook is good enough, the user has to keep swiping to continue the story. That extra friction is useful because it creates more intentional engagement.
+There is also a practical reason: slideshows are much easier to produce than videos. They require less editing, less production time, and fewer creative resources. That is why my automation system is based almost entirely on slideshows, combined with automatic publishing tools like Postiz, PostBridge, Genviral, or similar platforms.
+The publishing layer comes later. First, the important thing is understanding where the content engine starts.
+
+Step 1: Collect Proven Slideshows
+If you followed the TikTok warm-up process properly, you should already have saved successful content from your niche.
+If you still have not done this, the rule is simple:
+→ find slideshows with more than 50k likes
+→ save between 30 and 50 examples
+→ prioritize content that keeps appearing naturally in your For You feed
+Once the account has learned the kind of content you are looking for, TikTok will start suggesting these examples automatically.
+In my case, I downloaded the slideshows to my phone and sent them to a bot I built with Codex. The bot downloaded them to my local machine and generated a JSON file with metadata for each slideshow.
+That gave me a small database of successful slideshow formats inside my niche, which I could then use to extract patterns.
+json
+{
+  "slideshow_id": "example-slideshow-id",
+  "source": {
+    "platform": "tiktok",
+    "niche": "Food scanner for checking calories and macros, healthy eating, nutrition awareness, and wellness.",
+    "date_analyzed": "2026-04-28",
+    "notes": "Example slideshow analysis."
+  },
+  "summary": {
+    "detected_topic": "healthy food choices",
+    "main_angle": "I want to eat healthier but I don't know what to eat",
+    "emotional_trigger": "curiosity",
+    "content_type": "educational",
+    "estimated_total_slides": 1
+  },
+  "slide_breakdown": [
+    {
+      "slide_number": 1,
+      "role": "hook",
+      "visible_text": "I WANT TO EAT HEALTHIER BUT I DON'T KNOW WHAT TO EAT",
+      "text_function": "opens the viewer loop",
+      "text_pattern": "I want to [desired outcome] but I [common obstacle]",
+      "visual_description": "A clean but realistic healthy meal flat lay with enough negative space for overlay text.",
+      "visual_style": {
+        "aesthetic": "realistic lifestyle food content",
+        "color_palette": [
+          "soft beige",
+          "white",
+          "natural greens"
+        ],
+        "lighting": "natural daylight",
+        "composition": "centered food image with text overlay",
+        "text_position": "center",
+        "text_weight": "bold",
+        "image_to_text_ratio": "balanced"
+      },
+      "pinterest_query_candidates": [
+        "healthy food flat lay",
+        "clean eating lunch aesthetic",
+        "healthy meal prep ideas"
+      ]
+    }
+  ],
+  "detected_structure": {
+    "structure_sequence": [
+      "hook"
+    ],
+    "structure_description": "single hook slide example",
+    "pacing_notes": "designed as the opening slide of a short mobile slideshow"
+  },
+  "hook_analysis": {
+    "main_hook": "I WANT TO EAT HEALTHIER BUT I DON'T KNOW WHAT TO EAT",
+    "hook_pattern": "I want to [goal] but I [obstacle]",
+    "why_it_works": "It reflects a common frustration and creates a reason to keep swiping for practical ideas.",
+    "hook_variations": [
+      "I want to eat healthier but I always run out of ideas",
+      "I want to eat better but healthy meals feel boring",
+      "Save this if you never know what to eat"
+    ]
+  },
+  "visual_pattern_analysis": {
+    "overall_aesthetic": "realistic, clean, casual food lifestyle",
+    "repeated_visual_motifs": [
+      "healthy meals",
+      "simple nutrition choices",
+      "everyday food decisions"
+    ],
+    "background_type": "lifestyle food image",
+    "recommended_image_roles": {
+      "hook": {
+        "visual_need": "clear healthy food image with enough empty space for bold hook text",
+        "pinterest_queries": [
+          "healthy food aesthetic",
+          "clean eating flat lay"
+        ]
+      },
+      "content": {
+        "visual_need": "meal detail images that support specific food ideas",
+        "pinterest_queries": [
+          "healthy breakfast flat lay",
+          "healthy lunch bowl",
+          "healthy dinner plate"
+        ]
+      },
+      "cta": {
+        "visual_need": "simple phone scanning a meal or comparing calories/macros",
+        "pinterest_queries": [
+          "calorie tracking app",
+          "healthy meal phone",
+          "food scanner app"
+        ]
+      }
+    }
+  },
+  "reuse_potential": {
+    "is_reusable_format": true,
+    "format_candidate_name": "educational-i-want-to-eat-healthier-but-i-v1",
+    "confidence": 0.8,
+    "reason": "The structure can be reused for many nutrition-awareness carousels by changing the obstacle and meal examples."
+  }
+}
+
+Step 2: Extract the Content Patterns
+Once all the JSON files are generated, the next step is to ask GPT, Codex, or Claude to analyze them.
+The goal is not to copy the content directly. The goal is to identify:
+→ repeated content structures
+→ emotional triggers
+→ hook styles
+→ slide sequencing patterns
+→ recurring CTA formats
+→ visual themes that appear often
+This should produce a new synthesis JSON with around 4 or 5 content patterns.
+You should also ask your agent to generate Pinterest image search queries for each pattern and add those queries to the synthesis JSON.
+The flow looks like this:
+Source slideshows → metadata JSONs → pattern analysis → synthesis JSON → Pinterest image queries
+This is where the system starts becoming reusable.
+
+Step 3: Use Pinterest Images as Raw Material
+The trick behind this system is simple: reuse flat, text-free Pinterest images, but do it randomly inside a controlled theme.
+Your agent will later place text on top of those images using the patterns extracted from your slideshow research. This gives you enough material to generate many variations of the same proven formats without asking an AI image model to create everything from scratch.
+That matters because generating images from zero burns tokens, time, and money. In most slideshow niches, you do not need fully original images. You need images that match the emotional atmosphere of the format and leave enough space for strong text.
+The structure becomes:
+Pinterest query → image set → topic label → text overlay → slideshow sequence
+After that, you only need to control the order:
+→ first slide = hook
+→ middle slides = development / context / tension
+→ final slide = CTA
+This is the final link in the system you are going to automate.
+Using the Pinterest queries your agent generated, download the images and give them back to Codex. Then ask Codex to associate each image with the search term or content pattern it belongs to.
+json
+{
+  "version": "1.0",
+  "date_generated": "2026-04-28",
+  "niche": "Food scanner for checking calories and macros, healthy eating, nutrition awareness, and wellness.",
+  "formats": [
+    {
+      "pattern_id": "dessert-recipes-hook-point-point-v1",
+      "pattern_name": "Dessert Recipes",
+      "description": "Reusable dessert recipes slideshow built from repeated TikTok evidence.",
+      "based_on_examples": [
+        "example-slideshow-id"
+      ],
+      "confidence": 0.95,
+      "format_type": "educational_slideshow",
+      "structure": [
+        {
+          "slide_number": 1,
+          "role": "hook",
+          "text_pattern": "HEALTHY SWEET SNACKS THAT DON'T FEEL LIKE DIET FOOD",
+          "visual_pattern": {
+            "aesthetic": "realistic lifestyle food content",
+            "lighting": "natural daylight",
+            "composition": "balanced"
+          },
+          "pinterest_queries": [
+            {
+              "query": "healthy dessert flat lay",
+              "usage": "hook",
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "hook_library": {
+        "core_hook_patterns": [
+          "HEALTHY SWEET SNACKS"
+        ],
+        "hook_variations": [
+          "Healthy sweet snacks that actually taste good",
+          "Save this if you always crave something sweet",
+          "Dessert ideas that fit your calories"
+        ],
+        "emotional_triggers": [
+          "curiosity"
+        ]
+      },
+      "pinterest_query_groups": {
+        "hook": [
+          {
+            "query": "healthy dessert flat lay",
+            "priority": 1
+          }
+        ],
+        "content": [
+          {
+            "query": "protein dessert aesthetic",
+            "priority": 1
+          }
+        ],
+        "cta": [
+          {
+            "query": "food scanner app",
+            "priority": 1
+          }
+        ]
+      },
+      "image_library_targets": {
+        "hook": 20,
+        "content": 50,
+        "cta": 15
+      }
+    }
+  ]
+}
+
+Step 4: Generate Slideshows Automatically
+Generating slideshows this way is much more efficient than asking your agents to create brand-new images every time.
+The system reuses existing visual material and adds text based on the full analysis you have already done. At this point, you can ask Codex or Claude to build an automation that reads the second JSON, selects one filtered format at random, and uses the Pinterest images associated with that format to generate a slideshow.
+You should tell your pipeline:
+→ how many slides you want
+→ where the hook should go
+→ where the CTA should go
+→ how much text each slide should contain
+→ which visual theme to use
+→ whether the output should be saved as images, video, or draft assets
+The pipeline can then generate all possible slideshow combinations from the material you downloaded.
+A simplified version of the process would be:
+Format JSON → random pattern selected → matching Pinterest images → hook + body + CTA text → ordered slideshow → export
+
+Step 5: Connect the Output to Publishing Tools
+Once the content is generated, you can connect it to tools like:
+→ PostBridge
+→ Postiz
+→ Genviral
+→ similar scheduling platforms
+You can also use a TikTok developer account and build your own custom posting tool. That lets you publish without paying for third-party subscriptions, but it requires more technical work. Of course, this is exactly the kind of task you can ask your agents to build for you.
+The choice is simple:
+Third-party tool → faster setup, monthly cost
+Custom TikTok tool → more work, more control, no platform dependency
+
+Account Age and Posting Safety
+From here, the limit is mainly how often you want to post each day and how old your TikTok accounts are.
+If the account is new, I would not recommend fully automatic posting from day one. In that case, send the content to drafts first. This makes the process semi-automatic, but it still saves around 90% of the time between content generation and uploading.
+The safer flow for new accounts is:
+Generated slideshow → TikTok draft → manual review → publish
+Once the accounts are older than one month, you can usually move toward full automation:
+Generated slideshow → scheduler/API → automatic publishing
+
+The Real Point
+The goal of this system is not to create random content at scale. That would only produce noise.
+The goal is to turn proven niche content into a structured content engine:
+→ TikTok warm-up tells you what the market already likes
+→ saved slideshows give you real examples
+→ JSON extraction turns examples into patterns
+→ Pinterest gives you reusable visual material
+→ Codex or Claude turns the system into a pipeline
+→ Postiz, PostBridge, Genviral, or your own tool handles distribution
+Once this is working, your bottleneck is no longer production. It becomes testing: which hooks retain attention, which CTAs convert, which formats survive repeated posting, and which accounts are old enough to scale safely.

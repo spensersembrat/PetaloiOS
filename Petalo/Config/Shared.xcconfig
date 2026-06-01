@@ -1,0 +1,31 @@
+// Petalo — Shared.xcconfig
+// Source of truth: docs/TECHNICAL_ARCHITECTURE.md §13 + §14.
+//
+// Holds settings common to Debug + Release. Per-config overrides go in
+// Debug.xcconfig / Release.xcconfig.
+//
+// Third-party SDK keys (Tech §7 + §8) are PLACEHOLDERs by default. Until
+// the founder issues them (Checklist P1-7), the corresponding service
+// silently no-ops. See docs/BUILD_SETUP.md for the procurement checklist.
+
+// ---- Platform ----
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+TARGETED_DEVICE_FAMILY = 1
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+SDKROOT = iphoneos
+SWIFT_VERSION = 5.0
+
+// ---- Bundle ----
+// NOTE: Founder owns final bundle ID per Checklist P1-2. The current value
+// uses the Apple-default identifier so signing works out of the box on the
+// founder's existing Apple Developer team. Update when `app.petalo` is
+// registered.
+PRODUCT_BUNDLE_IDENTIFIER = spensersembrat.Petalo
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+
+// ---- Third-party SDK keys (Info.plist substitutions) ----
+REVENUECAT_API_KEY = PLACEHOLDER
+SUPERWALL_API_KEY = PLACEHOLDER
+SENTRY_DSN = PLACEHOLDER
+TELEMETRYDECK_APP_ID = PLACEHOLDER

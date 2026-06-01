@@ -1,0 +1,58 @@
+# ============================================================
+# Petalo — workspace gitignore
+# ============================================================
+
+# ---- Secrets (Tech §13) ----
+# Local-only xcconfig holding real SDK keys. Each developer keeps
+# their own copy; production keys live in Xcode Cloud env vars.
+Petalo/Config/Local.xcconfig
+
+# Any *.local.xcconfig pattern, for future per-machine overrides.
+**/Local.xcconfig
+**/*.local.xcconfig
+
+# Any stray .env files.
+.env
+.env.*
+!.env.example
+
+# ---- Xcode ----
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Package.resolved
+
+# CocoaPods (we don't use it, but just in case)
+Pods/
+
+# Carthage (ditto)
+Carthage/Build/
+
+# ---- macOS ----
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- Cursor agent artifacts ----
+.cursor/

@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petalo — Product Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --cream-light: #fdfaf5;
+      --beige: #ece4d9;
+      --beige-light: #f5ede2;
+      --rose: #c9a89a;
+      --rose-dark: #5c3a3a;
+      --rose-soft: #e8d5cc;
+      --sage: #9baa8d;
+      --sage-dark: #6b7a5d;
+      --gold: #c9a96a;
+      --ink: #2d2a26;
+      --ink-soft: #5a544c;
+      --divider: #e8dfd4;
+      --success: #7a9268;
+      --warning: #b8826b;
+      --danger: #a85d5d;
+      --shadow: 0 1px 3px rgba(45, 42, 38, 0.04), 0 4px 12px rgba(45, 42, 38, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* === Layout === */
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      max-width: 1280px;
+      margin: 0 auto;
+      gap: 0;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 48px 32px 48px 48px;
+      border-right: 1px solid var(--divider);
+      overflow-y: auto;
+      background: var(--cream);
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background: var(--divider);
+      border-radius: 3px;
+    }
+
+    .content {
+      padding: 64px 64px 96px;
+      max-width: 880px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--divider);
+        padding: 32px 24px;
+      }
+      .content {
+        padding: 32px 24px 64px;
+      }
+    }
+
+    /* === Sidebar === */
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--rose-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--ink-soft);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sage-dark);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .toc {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .toc li {
+      margin-bottom: 4px;
+    }
+
+    .toc a {
+      display: block;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      line-height: 1.4;
+    }
+
+    .toc a:hover {
+      color: var(--rose-dark);
+      background: var(--rose-soft);
+    }
+
+    .toc-num {
+      display: inline-block;
+      width: 20px;
+      color: var(--rose);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    /* === Hero === */
+    .hero {
+      margin-bottom: 56px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--rose-dark);
+      margin: 0 0 16px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--sage-dark);
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin: 0 0 32px;
+      max-width: 640px;
+      font-weight: 300;
+    }
+
+    .meta {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    /* === Sections === */
+    section {
+      margin-bottom: 56px;
+      scroll-margin-top: 24px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--rose-dark);
+      margin: 0 0 24px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    h2 .section-num {
+      font-family: 'JetBrains Mono', 'SF Mono', monospace;
+      font-size: 14px;
+      color: var(--rose);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 32px 0 12px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    ul,
+    ol {
+      margin: 0 0 16px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    li strong {
+      color: var(--rose-dark);
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--rose-dark);
+      text-decoration: underline;
+      text-decoration-color: var(--rose-soft);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      text-decoration-color: var(--rose);
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    em {
+      font-style: italic;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', 'SF Mono', monospace;
+      background: var(--beige);
+      color: var(--rose-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    /* === Callouts === */
+    .callout {
+      border-left: 3px solid var(--rose);
+      background: var(--beige-light);
+      padding: 20px 24px;
+      margin: 24px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout-quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      font-style: italic;
+      color: var(--rose-dark);
+      line-height: 1.5;
+    }
+
+    .callout-quote::before {
+      content: '"';
+      font-size: 48px;
+      line-height: 0;
+      vertical-align: -20px;
+      margin-right: 4px;
+      color: var(--rose);
+      opacity: 0.4;
+    }
+
+    .promise-card {
+      background: linear-gradient(135deg, var(--cream-light) 0%, var(--rose-soft) 100%);
+      padding: 32px;
+      border-radius: 16px;
+      margin: 24px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .promise-card p {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--rose-dark);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* === Tables === */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 24px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      background: var(--cream-light);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      text-align: left;
+      padding: 14px 20px;
+      background: var(--beige);
+      color: var(--rose-dark);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* === Pillars === */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .pillar {
+      background: var(--cream-light);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--divider);
+    }
+
+    .pillar-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .pillar-title {
+      font-weight: 600;
+      color: var(--rose-dark);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .pillar-body {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* === NOT list === */
+    .not-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .not-list li {
+      padding: 10px 16px;
+      border-left: 3px solid var(--danger);
+      background: rgba(168, 93, 93, 0.04);
+      margin-bottom: 8px;
+      border-radius: 0 6px 6px 0;
+      color: var(--ink);
+    }
+
+    .not-list li::before {
+      content: '✕  ';
+      color: var(--danger);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    /* === Validation badges === */
+    .validation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .validation-card {
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--divider);
+    }
+
+    .validation-card.continue {
+      background: rgba(122, 146, 104, 0.06);
+      border-left: 3px solid var(--success);
+    }
+
+    .validation-card.pivot {
+      background: rgba(184, 130, 107, 0.06);
+      border-left: 3px solid var(--warning);
+    }
+
+    .validation-card.kill {
+      background: rgba(168, 93, 93, 0.06);
+      border-left: 3px solid var(--danger);
+    }
+
+    .validation-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .validation-card.continue .validation-label {
+      color: var(--success);
+    }
+    .validation-card.pivot .validation-label {
+      color: var(--warning);
+    }
+    .validation-card.kill .validation-label {
+      color: var(--danger);
+    }
+
+    .validation-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .validation-card li {
+      margin-bottom: 6px;
+    }
+
+    /* === North star === */
+    .north-star {
+      background: linear-gradient(135deg, var(--rose-soft) 0%, var(--beige-light) 60%, rgba(155, 170, 141, 0.15) 100%);
+      padding: 48px;
+      border-radius: 20px;
+      text-align: center;
+      margin: 32px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .north-star-quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--rose-dark);
+      line-height: 1.6;
+      max-width: 640px;
+      margin: 0 auto 16px;
+    }
+
+    .north-star-tag {
+      font-size: 14px;
+      color: var(--sage-dark);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* === Brand badge === */
+    .brand-card {
+      background: var(--cream-light);
+      border: 1px solid var(--divider);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 16px 0 24px;
+    }
+
+    .brand-card-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--divider);
+      font-size: 14px;
+    }
+
+    .brand-card-row:last-child {
+      border-bottom: none;
+    }
+
+    .brand-card-label {
+      font-weight: 600;
+      color: var(--sage-dark);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* === Tag === */
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .tag-warm {
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+    }
+
+    .tag-sage {
+      background: rgba(155, 170, 141, 0.2);
+      color: var(--sage-dark);
+    }
+
+    /* === Citations === */
+    sup.cite {
+      font-family: 'JetBrains Mono', 'SF Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    sup.cite a {
+      color: var(--sage-dark);
+      text-decoration: none;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(155, 170, 141, 0.15);
+      transition: all 0.15s ease;
+    }
+
+    sup.cite a:hover {
+      background: var(--sage);
+      color: white;
+    }
+
+    .sources {
+      list-style: none;
+      padding: 0;
+      counter-reset: source-counter;
+    }
+
+    .sources li {
+      counter-increment: source-counter;
+      padding: 14px 16px 14px 48px;
+      margin-bottom: 10px;
+      background: var(--cream-light);
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.55;
+      position: relative;
+      scroll-margin-top: 24px;
+    }
+
+    .sources li::before {
+      content: counter(source-counter);
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 22px;
+      height: 22px;
+      background: var(--sage);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .sources li:target {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+    }
+
+    .sources li:target::before {
+      background: var(--rose-dark);
+    }
+
+    .sources-meta {
+      font-weight: 600;
+      color: var(--rose-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .sources-detail {
+      color: var(--ink-soft);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .sources a {
+      word-break: break-all;
+      font-size: 12px;
+    }
+
+    .sources-extra {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: var(--beige-light);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .sources-extra-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      margin-bottom: 10px;
+    }
+
+    .sources-extra ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sources-extra li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--divider);
+    }
+
+    .sources-extra li:last-child {
+      border-bottom: none;
+    }
+
+    /* === Print === */
+    @media print {
+      .sidebar {
+        display: none;
+      }
+      .layout {
+        display: block;
+      }
+      .content {
+        padding: 24px;
+        max-width: 100%;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+      h1 {
+        font-size: 36px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Petalo</div>
+      <div class="brand-sub">Product Concept</div>
+
+      <div class="toc-title">Contents</div>
+      <ul class="toc">
+        <li><a href="#s1"><span class="toc-num">01</span> One-Liner</a></li>
+        <li><a href="#s2"><span class="toc-num">02</span> The Problem</a></li>
+        <li><a href="#s3"><span class="toc-num">03</span> Who It's For</a></li>
+        <li><a href="#s4"><span class="toc-num">04</span> The Core Promise</a></li>
+        <li><a href="#s5"><span class="toc-num">05</span> What the User Does</a></li>
+        <li><a href="#s6"><span class="toc-num">06</span> Brand Identity</a></li>
+        <li><a href="#s7"><span class="toc-num">07</span> Business Model</a></li>
+        <li><a href="#s8"><span class="toc-num">08</span> Acquisition Model</a></li>
+        <li><a href="#s9"><span class="toc-num">09</span> Success Metrics</a></li>
+        <li><a href="#s10"><span class="toc-num">10</span> What Petalo Is NOT</a></li>
+        <li><a href="#s11"><span class="toc-num">11</span> Competitive Landscape</a></li>
+        <li><a href="#s12"><span class="toc-num">12</span> Validation & Kill</a></li>
+        <li><a href="#s13"><span class="toc-num">13</span> Cross-Cutting Principles</a></li>
+        <li><a href="#s14"><span class="toc-num">14</span> Open Decisions</a></li>
+        <li><a href="#s15"><span class="toc-num">15</span> Risks &amp; Mitigations</a></li>
+        <li><a href="#s16"><span class="toc-num">16</span> North Star</a></li>
+        <li><a href="#s17"><span class="toc-num">17</span> Sources</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="hero">
+        <div class="hero-eyebrow">Product Concept · For Agent Hand-off</div>
+        <h1>Petalo</h1>
+        <p class="hero-subtitle">
+          An iOS app that helps postpartum women track, understand, and regrow their hair through gentle photo tracking, lightweight daily logging, and warm, evidence-based education.
+        </p>
+        <div class="meta">
+          <div class="meta-item"><span class="meta-dot"></span> Status: Concept locked</div>
+          <div class="meta-item"><span class="meta-dot"></span> Last updated: 2026-05-17</div>
+          <div class="meta-item"><span class="meta-dot"></span> Platform: iOS only</div>
+        </div>
+      </div>
+
+      <section id="s1">
+        <h2><span class="section-num">01</span> One-Liner</h2>
+        <div class="promise-card">
+          <p>
+            Petalo is an iOS app that helps postpartum women track, understand, and regrow their hair during the 3–12 month postpartum shedding period — through gentle photo tracking, lightweight daily logging, and warm, evidence-based education.
+          </p>
+        </div>
+      </section>
+
+      <section id="s2">
+        <h2><span class="section-num">02</span> The Problem</h2>
+        <ul>
+          <li>An estimated <strong>40–50% of postpartum women experience distressing hair shedding,</strong> with peer-reviewed research finding <strong>up to 91.8% of postpartum women experience some level of shedding</strong> (clinically: postpartum telogen effluvium).<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a><a href="#src3">[3]</a></sup></li>
+          <li>The condition typically <strong>begins ~3 months postpartum, peaks at 4–5 months, and resolves by 12 months</strong> for most women without treatment.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a><a href="#src3">[3]</a></sup></li>
+          <li>Most women <strong>don't know it's normal or temporary.</strong> Many silently panic and assume the loss is permanent.</li>
+          <li>The recovery window is <strong>predictable</strong>, but no one is showing it to them in a structured, reassuring way.</li>
+          <li>
+            Existing solutions fall into three buckets, none of which solve this:
+            <ul>
+              <li><strong>Expensive products</strong> — Nutrafol Women at $88/mo single bottle ($79/mo subscription),<sup class="cite"><a href="#src4">[4]</a></sup> Vegamour GRO Hair Serum at $48/mo,<sup class="cite"><a href="#src5">[5]</a></sup> Olaplex, etc. — sold to a panicked audience with no proof of progress.</li>
+              <li><strong>Generic hair-tracking apps</strong> — not postpartum-aware, not emotionally warm, gendered male.</li>
+              <li><strong>Reddit / TikTok / blog posts</strong> — fragmented, anecdotal, no continuity.</li>
+            </ul>
+          </li>
+          <li>The audience is <strong>emotionally vulnerable, isolated, chronically online, and already spending money</strong> on adjacent products. They are well-primed to pay for a clear, calming, branded solution.</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>The opening:</strong> No app currently dominates this niche. First brand to nail the combination of warm aesthetic + tight scope + monetization wins it.</p>
+        </div>
+      </section>
+
+      <section id="s3">
+        <h2><span class="section-num">03</span> Who It's For</h2>
+
+        <h3>Primary user</h3>
+        <ul>
+          <li><strong>US women, ages 25–40, 1–24 months postpartum,</strong> experiencing noticeable hair shedding, thinning, or hairline changes.</li>
+          <li>Anxious but not yet in clinical-treatment territory.</li>
+          <li>Already spending $30–100/month on hair / skin / wellness products.</li>
+          <li>Heavy TikTok and Instagram users, especially carousel and slideshow content.</li>
+          <li>Looking for <strong>both data clarity and emotional reassurance</strong> — they want to know "is this normal?" and "is it getting better?"</li>
+          <li>Willing to pay for premium, brand-led wellness experiences.</li>
+        </ul>
+
+        <h3>Secondary user (post-launch expansion path)</h3>
+        <p>Same demographic experiencing <strong>stress-induced</strong>, <strong>perimenopause-related</strong>, or other <strong>hormonal hair changes</strong> — same emotional pattern, similar product fit.</p>
+
+        <h3>Explicitly NOT the audience (at launch)</h3>
+        <ul>
+          <li>Men with androgenetic hair loss (different category, different brand voice, different competition).</li>
+          <li>Clinical alopecia patients (medical-grade need, different product).</li>
+          <li>Pre-pregnancy hair maintenance.</li>
+          <li>General hair care / styling (already a saturated, low-LTV market).</li>
+        </ul>
+      </section>
+
+      <section id="s4">
+        <h2><span class="section-num">04</span> The Core Promise</h2>
+
+        <div class="promise-card">
+          <p>"In 6–8 months, your hair will recover. Petalo helps you see the timeline, prove the recovery is happening, and act on what's in your control."</p>
+        </div>
+
+        <p>This is the emotional contract. Every product, content, and design decision should reinforce one of three pillars:</p>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <div class="pillar-title">Reassurance</div>
+            <p class="pillar-body">"This is normal, this is temporary, you are not alone." <em>Sets the initial trust.</em></p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <div class="pillar-title">Evidence</div>
+            <p class="pillar-body">"Here is your data, here is what's improving." <em>Sustains the relationship.</em></p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <div class="pillar-title">Agency</div>
+            <p class="pillar-body">"Here are the few things in your control that actually matter." <em>Gives meaning to daily use.</em></p>
+          </div>
+        </div>
+
+        <h3>Critical retention insight</h3>
+        <p>
+          Reassurance is what <em>gets</em> a user to subscribe. <strong>Evidence is what keeps her using the app once anxiety dissipates.</strong> The biggest structural retention risk in this category is that once a user emotionally internalizes "this is normal and temporary," she no longer feels the app is necessary. Petalo must therefore convert anxious users into <em>curious</em> users — they stay engaged because watching their photo timeline tells a visible story of recovery, not because they're still afraid.
+        </p>
+        <div class="callout">
+          <p><strong>Design implication:</strong> Every daily / weekly interaction should produce a small, tangible data artifact the user can look back on. The photo timeline is the single most important retention surface — protect it ruthlessly.</p>
+        </div>
+      </section>
+
+      <section id="s5">
+        <h2><span class="section-num">05</span> What the User Actually Does</h2>
+        <p>This section describes the <strong>user-facing experience</strong> at a high level. Specialized agents will define exact flows, screens, and implementation.</p>
+
+        <h3>Onboarding (one-time, ~3–5 minutes)</h3>
+        <ul>
+          <li>Quiz: weeks since birth, contributing factors (breastfeeding, prior thyroid issues, stress level, sleep), baseline self-assessment, hair texture / type.</li>
+          <li>Personalized timeline: <em>"Based on month 4 postpartum, you're approaching peak shedding. Most women in your situation see stabilization by week X and visible regrowth by week Y."</em></li>
+          <li>First photo capture, with a gentle guided framing experience.</li>
+          <li>Paywall.</li>
+        </ul>
+
+        <h3>Daily habit (lightweight, &lt;30 seconds)</h3>
+        <ul>
+          <li>Visual shed-log entry (drain catch / brush check) using a simple visual scale — <strong>never asks the user to count individual hairs.</strong></li>
+          <li>Optional one-tap mood / stress / sleep markers.</li>
+        </ul>
+
+        <h3>Weekly habit (~1 minute)</h3>
+        <ul>
+          <li>Guided photo capture (front, hairline, part, optional sides) with consistent framing prompts.</li>
+          <li>Optional reflection / journaling prompt.</li>
+        </ul>
+
+        <h3>Periodic moments</h3>
+        <ul>
+          <li>Side-by-side photo comparisons across the recovery curve.</li>
+          <li>"Stage of recovery" milestones — celebrated, calmly.</li>
+          <li>Density / coverage tracking visualized as gentle line charts and area fills (Apple Health–aesthetic, not clinical-dashboard-aesthetic).</li>
+        </ul>
+
+        <h3>Always-available</h3>
+        <ul>
+          <li>Bite-sized illustrated education on what's happening (hormones, telogen phase, recovery biology).</li>
+          <li>Honest, evidence-based guidance on what actually helps (sleep, iron, vitamin D, scalp care, stress reduction) vs. what's marketing noise.</li>
+          <li>Clear escalation guidance — when to see a dermatologist, what to ask, what red flags warrant a visit.</li>
+        </ul>
+      </section>
+
+      <section id="s6">
+        <h2><span class="section-num">06</span> Brand Identity</h2>
+
+        <h3>Naming</h3>
+        <div class="brand-card">
+          <div class="brand-card-row">
+            <div class="brand-card-label">Product Name</div>
+            <div>Petalo</div>
+          </div>
+          <div class="brand-card-row">
+            <div class="brand-card-label">App Store Name</div>
+            <div><code>Petalo: Postpartum Hair Care</code></div>
+          </div>
+          <div class="brand-card-row">
+            <div class="brand-card-label">App Store Subtitle</div>
+            <div><code>Track &amp; Regrow Postpartum Hair</code></div>
+          </div>
+          <div class="brand-card-row">
+            <div class="brand-card-label">Primary Handle</div>
+            <div><code>@petaloapp</code> (TikTok + Instagram)</div>
+          </div>
+          <div class="brand-card-row">
+            <div class="brand-card-label">Domain</div>
+            <div>TBD — <code>petaloapp.io</code> or <code>petalo.co</code> pending verification</div>
+          </div>
+        </div>
+
+        <h3>Brand voice</h3>
+        <ul>
+          <li><strong>Warm. Calm. Expert-friend.</strong> Not clinical. Not infantilizing. Never alarmist.</li>
+          <li>Default tone: a knowledgeable older sister who has been through this. Reassuring without being saccharine. Honest without being scary.</li>
+          <li><strong>Do say:</strong> "You're not crazy. This is normal. Here's what's happening."</li>
+          <li><strong>Do not say:</strong> "Don't worry, mama!" (infantilizing) / "Severe shedding could indicate…" (alarmist) / "Boost your hair with our science-backed…" (marketing-speak).</li>
+        </ul>
+
+        <h3>Visual identity</h3>
+        <ul>
+          <li><strong>Acquisition surfaces</strong> (TikTok, App Store screenshots, onboarding, paywall): <strong>warm, illustrated, feminine, botanical.</strong> Watercolor / soft-shape illustration style. Carousel-native.</li>
+          <li><strong>In-app daily-use surfaces</strong> (logging, charts, settings): <strong>Apple Health–native.</strong> Clean, system typography, system backgrounds, gentle motion, color used sparingly for accents.</li>
+          <li>Two modes, one product. The acquisition aesthetic seduces; the in-app aesthetic gets out of the way.</li>
+        </ul>
+
+        <h3>Color sensibility</h3>
+        <ul>
+          <li>Soft, warm, hopeful palette — morning light, dusty rose, sage, cream, muted gold.</li>
+          <li><strong>Avoid:</strong> pink overload (Barbie-coded), clinical white-and-blue (medical-coded), neon (Gen-Z-coded).</li>
+          <li>Specific palette tokens TBD by design agent.</li>
+        </ul>
+
+        <h3>Mascot / character</h3>
+        <ul>
+          <li><strong>Recommendation: no required mascot.</strong></li>
+          <li>Use <strong>botanical / nature metaphors</strong> instead — petals, plants, growth cycles. This keeps the brand emotionally resonant without locking it to one character.</li>
+          <li>Design agent has discretion to add a soft visual motif (e.g., a recurring "Petalo flower") if it strengthens recognition, but it should never be the user's progress avatar.</li>
+        </ul>
+      </section>
+
+      <section id="s7">
+        <h2><span class="section-num">07</span> Business Model</h2>
+        <ul>
+          <li><strong>Subscription only.</strong></li>
+          <li><strong>Hard paywall</strong> after the onboarding quiz (exact moment TBD: post-quiz vs. post-first-photo, to be A/B tested).</li>
+          <li><strong>3-day free trial → annual primary.</strong></li>
+          <li><strong>Annual is the focus</strong> because the postpartum window is structurally 6–12 months. Weekly and monthly tiers exist as decoys / paywall psychology, not as the LTV driver.</li>
+          <li><strong>No free tier.</strong> No ads. No data selling.</li>
+          <li><strong>No commerce or supplement affiliate revenue</strong> at launch. This may be revisited post-validation, but it would compromise the brand's "trusted expert friend" positioning and is explicitly off the table for v1.</li>
+          <li>Exact pricing TBD by business / pricing agent.</li>
+        </ul>
+      </section>
+
+      <section id="s8">
+        <h2><span class="section-num">08</span> Acquisition Model</h2>
+        <p>This section is intentionally <strong>brief</strong>. Detailed playbook is owned by the marketing agent.</p>
+        <ul>
+          <li><strong>TikTok-led, organic, faceless content.</strong> The <code>#postpartum</code> hashtag on TikTok has 774K+ posts and 16.9B+ cumulative views — heavily-engaged niche with strong viral surface area.<sup class="cite"><a href="#src10">[10]</a></sup></li>
+          <li>Primary content formats: <strong>carousel slideshows</strong> and <strong>before/after</strong> posts, with <strong>feminine illustration</strong> as the core visual language.</li>
+          <li><strong>Two TikTok accounts run in parallel for the first 2–3 weeks</strong> to test angle / voice variants. After clear winner emerges, consolidate to one.</li>
+          <li>Cross-post to Instagram (carousel, Reels).</li>
+          <li><strong>$0 paid acquisition</strong> for the first 12 weeks. Pure organic test.</li>
+          <li><strong>12-week validation window.</strong> Marketing agent owns the detailed content calendar, angle testing, and weekly performance review.</li>
+        </ul>
+      </section>
+
+      <section id="s9">
+        <h2><span class="section-num">09</span> Success Metrics</h2>
+
+        <h3>Why MRR (not ARR) is the headline metric</h3>
+        <p>
+          Petalo runs annual-first pricing, which creates a real disconnect between cash flow and SaaS-standard metrics:
+        </p>
+        <ul>
+          <li>An annual subscriber at $79/yr puts <strong>~$67 in the bank on day 1</strong> (after Apple's 15% small-developer cut), but contributes only <strong>$6.58/month MRR</strong>.</li>
+          <li><strong>ARR</strong> (= MRR × 12) is misleading for Petalo specifically because the postpartum window is structurally non-renewing — most customers won't be there in year 2. Quoting ARR implies recurrence that doesn't exist.</li>
+          <li><strong>MRR is therefore the right operational metric</strong>, tracked alongside <strong>cash collected (post-Apple-cut)</strong> so the founder isn't blind to actual bank reality.</li>
+        </ul>
+
+        <h3>Three-metric dashboard</h3>
+        <p>Track these three numbers weekly:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>What it measures</th>
+                <th>Why it matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>New paying subscribers / week</strong></td>
+                <td>Leading indicator of growth</td>
+                <td>Most directly tied to TikTok performance. First signal to move.</td>
+              </tr>
+              <tr>
+                <td><strong>MRR run-rate</strong></td>
+                <td>Standard benchmark</td>
+                <td>The headline number. Comparable to other indie founders.</td>
+              </tr>
+              <tr>
+                <td><strong>Net cash collected (post-Apple)</strong></td>
+                <td>Actual operational reality</td>
+                <td>Annual-first means cash ≠ MRR. This is what funds operations.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <p><strong>Do not track ARR as a primary metric.</strong> It overstates the renewal reality of this niche.</p>
+        </div>
+
+        <h3>12-week tiered outcomes</h3>
+        <p>The 12-week test is the first major decision point. Outcomes ladder as follows:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Outcome at week 12</th>
+                <th>Annual subs needed (@$79/yr)</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>&lt; $500 MRR</strong></td>
+                <td>&lt; 76</td>
+                <td><span class="tag" style="background: rgba(168,93,93,0.18); color: var(--danger);">Kill</span> Funnel is broken or audience doesn't pay.</td>
+              </tr>
+              <tr>
+                <td><strong>$500 – $2K MRR</strong></td>
+                <td>76 – 304</td>
+                <td><span class="tag" style="background: rgba(184,130,107,0.18); color: var(--warning);">Pivot</span> Investigate paywall, onboarding, or content angle. Worth 12 more weeks.</td>
+              </tr>
+              <tr>
+                <td><strong>$2K – $5K MRR</strong></td>
+                <td>304 – 760</td>
+                <td><span class="tag tag-sage">Continue</span> Real traction. Double down on the working content engine.</td>
+              </tr>
+              <tr>
+                <td><strong>$5K – $10K MRR</strong></td>
+                <td>760 – 1,520</td>
+                <td><span class="tag tag-sage">Strong success</span> Scale aggressively, consider freelance help.</td>
+              </tr>
+              <tr>
+                <td><strong>$10K+ MRR</strong></td>
+                <td>1,520+</td>
+                <td><span class="tag tag-warm">Top-tier breakout</span> Top ~10% of indie launches. Hire help, expand category.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <p><strong>$10K MRR by week 12 is the stretch target</strong>, not the kill threshold. Hitting it places Petalo in the top decile of indie iOS launches. Use it for motivation, not as a binary pass/fail.</p>
+        </div>
+
+        <h3>6-month target</h3>
+        <p><strong>$10–20K MRR</strong>, assuming category-fit signal at week 12.</p>
+
+        <h3>12-month target</h3>
+        <p><strong>$30–80K MRR</strong> — realistic ceiling for the niche given LTV math (see §15 R1). Beyond this, growth requires category expansion (perimenopause, stress-induced, general women's hair changes).</p>
+
+        <h3>Quality metrics</h3>
+        <ul>
+          <li>D7 retention &gt; 25%</li>
+          <li>D35 paid conversion &gt; 2%</li>
+          <li>7-day photo capture compliance &gt; 40% (aspirational — see §15 R6; lower compliance is acceptable because annual-first captures revenue upfront)</li>
+          <li>Refund rate &lt; 12% (above this, Apple suppresses search ranking)</li>
+        </ul>
+      </section>
+
+      <section id="s10">
+        <h2><span class="section-num">10</span> What Petalo IS NOT</h2>
+        <p>This list exists to prevent scope creep across all agents.</p>
+        <ul class="not-list">
+          <li>Not a general-purpose women's wellness app.</li>
+          <li>Not a community, forum, or social network. No UGC, no comments, no DMs at launch.</li>
+          <li>Not a hair product marketplace or affiliate platform.</li>
+          <li>Not a clinical or medical app. No diagnoses. No telehealth. No doctor matchmaking.</li>
+          <li>Not AI-led. AI may quietly assist with insights or trend detection in later versions, but it is never the headline feature and is never required for the core experience to function.</li>
+          <li>Not a tracker for non-postpartum hair loss (at launch).</li>
+          <li>Not free or freemium.</li>
+          <li>Not Android-first. iOS only for at least 12 months.</li>
+          <li>Not a habit tracker / streak app. Daily compliance is encouraged warmly, never gamified or shame-coded.</li>
+        </ul>
+      </section>
+
+      <section id="s11">
+        <h2><span class="section-num">11</span> Competitive Landscape</h2>
+
+        <h3>Direct competitors</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Competitor</th>
+                <th>Read</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>MMARA: Your Hair Coach</strong><sup class="cite"><a href="#src6">[6]</a><a href="#src8">[8]</a></sup></td>
+                <td>Three sister co-founders (Crystal Kwentoh, Onyi Chukwuma, Obi Chukwuma), well-storied origin. Recognized by accelerator / fellowship programs (Fearless Fund Venture Ready Program, Chloe Capital Founder Fellowship, Madame CJ Walker Institute PACE Bootcamp) but <strong>no confirmed VC funding.</strong><sup class="cite"><a href="#src7">[7]</a></sup> App is currently <strong>free</strong> ("free for a limited time" — pre-monetization).<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup> Broad women's-hair-as-health-signal positioning. 2 reviews after ~2 years. Slow execution.</td>
+              </tr>
+              <tr>
+                <td><strong>RiseCare: Postpartum Hair Loss</strong><sup class="cite"><a href="#src9">[9]</a></sup></td>
+                <td>Solo developer. Just shipped. Postpartum-focused (good niche). Monetizing at $19.99/yr or $4.99/wk.<sup class="cite"><a href="#src9">[9]</a></sup> <strong>Zero reviews.</strong> Generic clinical brand voice. No visible TikTok presence.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Indirect competitors</h3>
+        <ul>
+          <li>General hair-tracking apps (Tresslog, etc.) — mostly gendered male, not postpartum-aware.</li>
+          <li>Postpartum wellness apps (Expectful, Mahmee) — broader scope, do not focus on hair.</li>
+          <li>Hair-loss product brands (Nutrafol, Vegamour, OUAI) — sell products, not tracking.</li>
+        </ul>
+
+        <h3>Competitive read</h3>
+        <ul>
+          <li><strong>The niche is unwon.</strong> Both direct competitors have effectively zero traction in the App Store (combined: 2 reviews).</li>
+          <li><strong>Neither has solved the brand + content engine combination.</strong> MMARA has founder-credibility but no monetization or content engine. RiseCare has monetization but no brand, no content, no community.</li>
+          <li><strong>Window:</strong> 6–12 months before the field meaningfully consolidates.</li>
+        </ul>
+      </section>
+
+      <section id="s12">
+        <h2><span class="section-num">12</span> Validation &amp; Kill Criteria</h2>
+        <p>Aligned to the tiered outcomes in §9. Check-in milestones at weeks 4, 8, and 12.</p>
+
+        <div class="validation-grid">
+          <div class="validation-card continue">
+            <div class="validation-label">Continue if (by week 12)</div>
+            <ul>
+              <li>≥ $500 MRR (~76 annual subs), AND</li>
+              <li>≥1 TikTok post &gt; 100K views, AND</li>
+              <li>Install-to-paid conversion ≥ 2%, AND</li>
+              <li>Clear product-content fit signal</li>
+            </ul>
+          </div>
+          <div class="validation-card pivot">
+            <div class="validation-label">Pivot if</div>
+            <ul>
+              <li>Posts performing on TikTok but install rate &lt; 2% of views, OR</li>
+              <li>Installs happening but D7 paid conversion &lt; 1%, OR</li>
+              <li>$500 – $2K MRR but no breakout posts</li>
+              <li><strong>Fix:</strong> paywall, onboarding, App Store creative, or content angle — not the underlying concept</li>
+            </ul>
+          </div>
+          <div class="validation-card kill">
+            <div class="validation-label">Kill if</div>
+            <ul>
+              <li>&lt; $500 MRR at week 12, AND</li>
+              <li>No post above 50K views for 12 consecutive weeks, AND</li>
+              <li>Total installs &lt; 100 across both accounts, AND</li>
+              <li>No emerging signal in either account variant</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Intermediate check-ins</h3>
+        <p>Non-negotiable pre-committed review moments. <strong>Do not move goalposts.</strong></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 80px;">Week</th>
+                <th>What to look for</th>
+                <th>Action if failing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Week 4</strong></td>
+                <td>Posting cadence sustained, content buffer holding, ≥1 post &gt; 10K views</td>
+                <td>Tighten content workflow; do not pivot</td>
+              </tr>
+              <tr>
+                <td><strong>Week 8</strong></td>
+                <td>At least one account showing emerging trend (any post &gt; 30K views), ≥10 paying subs</td>
+                <td>Choose winning account, consolidate; investigate paywall conversion</td>
+              </tr>
+              <tr>
+                <td><strong>Week 12</strong></td>
+                <td>Final tier decision per §9 (Kill / Pivot / Continue / Strong / Breakout)</td>
+                <td>Execute the decision the table dictates</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="s13">
+        <h2><span class="section-num">13</span> Cross-Cutting Principles</h2>
+        <p>Apply everywhere.</p>
+        <ol>
+          <li><strong>Postpartum vulnerability is the design constraint.</strong> Every interaction should pass a "would a sleep-deprived new mom at 2am find this comforting or stressful?" test. Default to comfort.</li>
+          <li><strong>Lightweight inputs, rich outputs.</strong> The user should spend &lt; 1 minute/day in the app and feel they got 10 minutes of value.</li>
+          <li><strong>Calm over engagement.</strong> No streaks, no shame, no aggressive notifications. We are building trust, not retention-hacking.</li>
+          <li><strong>Evidence over reassurance.</strong> Reassurance gets users to subscribe. <em>Visible evidence</em> (photo timeline, density trends, recovery-stage progression) is what keeps them using the app once anxiety fades. Reassurance dissolves the need; evidence sustains the relationship.</li>
+          <li><strong>Real data, not vibes.</strong> Photo progression and shed trends should be the emotional payoff — actual evidence the user is recovering, presented gently. Smooth comparisons algorithmically (weekly/monthly, never day-to-day) to prevent anxiety amplification.</li>
+          <li><strong>Honest about the medicine.</strong> We tell users which interventions are supported by evidence and which are marketing. We do not sell, and we do not pretend.</li>
+          <li><strong>Brand-first, not feature-first.</strong> Every screen, copy line, and motion should reinforce the "Petalo" feeling — soft, hopeful, evidence-based, expert-friend.</li>
+          <li><strong>Local-first data.</strong> User photos and personal data live on-device (or in the user's own iCloud) only. Petalo does not operate a cloud photo store. This is both a privacy commitment and an explicit risk-management decision — see §15.</li>
+        </ol>
+      </section>
+
+      <section id="s14">
+        <h2><span class="section-num">14</span> Open Decisions</h2>
+        <p>Owned by specialized agents.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Decision</th>
+                <th>Owner</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Exact MVP feature scope and screen flows</td>
+                <td><span class="tag tag-sage">Engineering / Product</span></td>
+              </tr>
+              <tr>
+                <td>Visual design system, color tokens, type ramp, illustration style guide</td>
+                <td><span class="tag tag-warm">Design</span></td>
+              </tr>
+              <tr>
+                <td>Mascot / motif decision (recommendation: motif, no mascot)</td>
+                <td><span class="tag tag-warm">Design</span></td>
+              </tr>
+              <tr>
+                <td>Exact pricing tiers, paywall position A/B tests</td>
+                <td><span class="tag tag-sage">Business / Pricing</span></td>
+              </tr>
+              <tr>
+                <td>Detailed content calendar, angle testing, account split</td>
+                <td><span class="tag tag-warm">Marketing / Content</span></td>
+              </tr>
+              <tr>
+                <td>Educational content library (modules, scripts, illustrations)</td>
+                <td><span class="tag tag-warm">Content</span></td>
+              </tr>
+              <tr>
+                <td>App Store keywords, screenshot composition, App Store creative</td>
+                <td><span class="tag tag-sage">ASO</span></td>
+              </tr>
+              <tr>
+                <td>Photo capture guidance UX, density measurement methodology</td>
+                <td><span class="tag tag-sage">Product / Engineering</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="s15">
+        <h2><span class="section-num">15</span> Risks &amp; Mitigations Acknowledged</h2>
+        <p>Risks <strong>surfaced, discussed, and resolved</strong> during concept formation. Downstream agents should treat these as locked decisions. Re-opening requires explicit founder approval.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%;">Risk</th>
+                <th>Decision / Mitigation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>R1 · Time-bounded LTV</strong> — postpartum hair loss resolves in 6–12 months, capping per-customer lifetime at ~9 months. Realistic MRR ceiling: $30–80K.</td>
+                <td><span class="tag tag-sage">Accepted for v1</span><br><br>Goal is $10K MRR by week 12. Category expansion (perimenopause, stress-induced, general hormonal hair changes) is a year-2 problem, not a launch problem.</td>
+              </tr>
+              <tr>
+                <td><strong>R2 · Reassurance dissolves the need</strong> — once users learn shedding is normal and temporary, they no longer feel they need the app.</td>
+                <td><span class="tag tag-warm">Mitigated via design</span><br><br>Pivot the daily experience from reassurance-led to <em>evidence-led</em> (see §4 and §13.4). Photo timeline becomes the retention anchor.</td>
+              </tr>
+              <tr>
+                <td><strong>R3 · Founder identity in a women's vulnerability niche</strong> — male founder building postpartum app carries optics risk at scale.</td>
+                <td><span class="tag tag-warm">Faceless brand + visible female collaborators</span><br><br>Founder will never appear on TikTok, Instagram, the website, or in PR. By month 3, at least one named female advisor (postpartum doula, RN, dermatologist, or PPD-experienced therapist) must be visibly credited on the Petalo website and in selected educational content. <strong>Private consulting is not sufficient — visibility is the mitigation.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>R4 · Competitive — MMARA</strong> — 2 years in market with three women-of-color co-founders and accelerator recognition.</td>
+                <td><span class="tag tag-sage">Risk dialed down</span><br><br>2 years × 2 reviews = stagnant traction. Accelerator programs typically come with $10K–50K grants, not seed rounds. No evidence of imminent commercialization or VC funding. Treated as a low-velocity competitor, not a near-term threat.</td>
+              </tr>
+              <tr>
+                <td><strong>R5 · App Store / FTC medical-claim risk</strong> — could be classified as a medical app.</td>
+                <td><span class="tag tag-sage">Precedent confirmed</span><br><br>RiseCare: Postpartum Hair Loss is already approved on the App Store with the same shape (photo upload + paywall + postpartum focus). Copy RiseCare's disclaimer language. Avoid "regrow / treat / cure / boost" in all App Store creative and TikTok content.</td>
+              </tr>
+              <tr>
+                <td><strong>R6 · Photo capture compliance drops over time</strong> (~15–20% by week 12).</td>
+                <td><span class="tag tag-sage">Mitigated structurally</span><br><br>Annual-first pricing captures 12 months of revenue at signup; compliance becomes a retention/experience metric, not a revenue metric. UX must be friendly to "set it and forget it" users who pay annually but log inconsistently.</td>
+              </tr>
+              <tr>
+                <td><strong>R7 · Comparison spiral / anxiety amplification</strong> — comparing hair photos can worsen body-dysmorphia-adjacent distress.</td>
+                <td><span class="tag tag-warm">Mitigated via language, framing, smoothing</span><br><br>Never show day-to-day comparisons. Always show weekly or monthly summaries with reassuring context. Consider a "calm mode" that hides numerics. Include screening prompts in onboarding to refer users with active PPD/PPA toward professional resources.</td>
+              </tr>
+              <tr>
+                <td><strong>R8 · Photo privacy / breach exposure</strong> — storing scalp photos of vulnerable women is high-liability if hacked.</td>
+                <td><span class="tag tag-sage">Local-first data architecture</span><br><br>Photos and personal data live on-device or in the user's own iCloud; Petalo does not operate a cloud photo store. No central server holds user photos. This is the privacy commitment AND the breach-risk mitigation.</td>
+              </tr>
+              <tr>
+                <td><strong>R9 · Content production burnout</strong> — 168–252 TikTok posts over 12 weeks is high-volume for a solo founder.</td>
+                <td><span class="tag tag-warm">Pre-launch content banking</span><br><br>Marketing agent must bank ≥ 4 weeks of carousel content before posting day 1. Use batched production days. Accept lower-quality posts. Never break the posting cadence for &gt;3 days.</td>
+              </tr>
+              <tr>
+                <td><strong>R10 · iOS-only excludes ~40% of US-mom market.</strong></td>
+                <td><span class="tag tag-sage">Accepted for v1</span><br><br>Native SwiftUI gives the Apple Health–native in-app aesthetic that is a core differentiator from RiseCare and MMARA. Flutter would compromise this. Android port deferred to month 9–12, conditional on traction.</td>
+              </tr>
+              <tr>
+                <td><strong>R11 · Pricing compression vs. Nutrafol</strong> — users may choose between Nutrafol ($88/mo) and Petalo.</td>
+                <td><span class="tag tag-warm">Mitigated via positioning</span><br><br>Petalo is the <em>proof</em> that Nutrafol/Vegamour spending is working — not a competitor to it. Marketing copy frames the relationship as complement.</td>
+              </tr>
+              <tr>
+                <td><strong>R12 · TikTok platform risk</strong> — algorithm volatility, sensitive-content flags, US TikTok ban risk.</td>
+                <td><span class="tag tag-warm">Multi-platform mirroring</span><br><br>All carousel and before/after content cross-posted to Instagram Reels and Pinterest from day 1. Email list capture from launch.</td>
+              </tr>
+              <tr>
+                <td><strong>R13 · Legal / liability exposure</strong> as a solo founder.</td>
+                <td><span class="tag tag-warm">Business hygiene</span><br><br>LLC formation and a $500–1,000/yr business liability insurance policy in place before first download. App-attorney consultation ($200) before App Store submission.</td>
+              </tr>
+              <tr>
+                <td><strong>R14 · Founder pivot history risk</strong> — Petalo is the third pivot in this exploration phase.</td>
+                <td><span class="tag tag-warm">Pre-commitment</span><br><br>12-week minimum commitment to Petalo. Niche-research / "what else could I build" exploration is off-limits until week 12. Hard kill/continue review only at weeks 4, 8, and 12 against pre-written metrics.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="s16">
+        <h2><span class="section-num">16</span> North Star</h2>
+        <div class="north-star">
+          <p class="north-star-quote">
+            Six months from launch, a postpartum woman opens Petalo, swipes through her photo timeline, watches her hair come back week by week, and feels — for the first time since giving birth — like she's getting herself back.
+          </p>
+          <div class="north-star-tag">Everything we build serves that moment.</div>
+        </div>
+      </section>
+
+      <section id="s17">
+        <h2><span class="section-num">17</span> Sources</h2>
+        <p>Every factual claim in this document is sourced below. Citations are linked inline throughout the doc — click any <sup class="cite"><a href="#s17">[n]</a></sup> badge to jump here.</p>
+
+        <ol class="sources">
+          <li id="src1">
+            <span class="sources-meta">Cleveland Clinic — Postpartum Hair Loss</span>
+            <span class="sources-detail">Onset ~3 months postpartum, shedding phase &lt; 6 months, full recovery by ~12 months. Excessive shedding caused by dropping estrogen levels after delivery.</span>
+            <a href="https://my.clevelandclinic.org/health/diseases/23297-postpartum-hair-loss" target="_blank" rel="noopener">https://my.clevelandclinic.org/health/diseases/23297-postpartum-hair-loss</a>
+          </li>
+          <li id="src2">
+            <span class="sources-meta">American Academy of Dermatology — Hair loss in new moms</span>
+            <span class="sources-detail">Postpartum shedding is excessive shedding (not true hair loss). Most women return to normal hair thickness by one year postpartum.</span>
+            <a href="https://www.aad.org/public/diseases/hair-loss/insider/new-moms" target="_blank" rel="noopener">https://www.aad.org/public/diseases/hair-loss/insider/new-moms</a>
+          </li>
+          <li id="src3">
+            <span class="sources-meta">Maeda et al. (2024) — Peer-reviewed survey of postpartum hair loss</span>
+            <span class="sources-detail">Investigation of exacerbating factors for postpartum hair loss: a questionnaire-based cross-sectional study. Survey of 331 postpartum women: 91.8% reported postpartum hair shedding; onset average 2.9 months postpartum, peak 4–5 months, regrowth by 8–12 months.</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/38323220/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/38323220/</a>
+          </li>
+          <li id="src4">
+            <span class="sources-meta">Nutrafol — Women's Core product pricing</span>
+            <span class="sources-detail">$88/month single bottle. $79/month with 1-month subscription. $75/month with 3-month subscription. $70/month with 6-month subscription. Includes wellness coaching, Hair Mineral Analysis, Headspace subscription, myNutrafol app.</span>
+            <a href="https://nutrafol.com/women/core/" target="_blank" rel="noopener">https://nutrafol.com/women/core/</a>
+          </li>
+          <li id="src5">
+            <span class="sources-meta">Vegamour — Pricing comparison</span>
+            <span class="sources-detail">GRO Hair Serum at $48/month (topical).</span>
+            <a href="https://vegamour.com/pages/vegamour-vs-nutrafol" target="_blank" rel="noopener">https://vegamour.com/pages/vegamour-vs-nutrafol</a>
+          </li>
+          <li id="src6">
+            <span class="sources-meta">MMARA — Company website</span>
+            <span class="sources-detail">Brand overview, mission, and product positioning.</span>
+            <a href="https://themmara.com/" target="_blank" rel="noopener">https://themmara.com/</a>
+          </li>
+          <li id="src7">
+            <span class="sources-meta">The New School — Impact Entrepreneurship blog (Dec 2025)</span>
+            <span class="sources-detail">MMARA: The HealthTech Startup Helping Women Take Control of Hair Loss and Wellness. Source for founder names, accelerator / fellowship recognition list (Fearless Fund Venture Ready Program, Chloe Capital Founder Fellowship, Madame CJ Walker Institute PACE Bootcamp), and confirmation that the app is "free for a limited time."</span>
+            <a href="https://blogs.newschool.edu/tnschangemakers/2025/12/mmara-the-healthtech-startup-helping-women-take-control-of-hair-loss-and-wellness/" target="_blank" rel="noopener">https://blogs.newschool.edu/tnschangemakers/2025/12/mmara-the-healthtech-startup-helping-women-take-control-of-hair-loss-and-wellness/</a>
+          </li>
+          <li id="src8">
+            <span class="sources-meta">MMARA — Apple App Store listing</span>
+            <span class="sources-detail">MMARA: Your Hair Coach. Free download, current review count.</span>
+            <a href="https://apps.apple.com/us/app/mmara-your-hair-coach/id6477903404" target="_blank" rel="noopener">https://apps.apple.com/us/app/mmara-your-hair-coach/id6477903404</a>
+          </li>
+          <li id="src9">
+            <span class="sources-meta">RiseCare — Apple App Store listing</span>
+            <span class="sources-detail">RiseCare: Postpartum Hair Loss. $19.99/year or $4.99/week. Zero reviews at time of research.</span>
+            <a href="https://apps.apple.com/us/app/risecare-postpartum-hair-loss/id6758857676" target="_blank" rel="noopener">https://apps.apple.com/us/app/risecare-postpartum-hair-loss/id6758857676</a>
+          </li>
+          <li id="src10">
+            <span class="sources-meta">TikTokHashtags.com — #postpartum analytics</span>
+            <span class="sources-detail">774.2K+ posts, 16.9B+ cumulative views on the <code>#postpartum</code> hashtag. Adjacent high-engagement tags: <code>#relatable</code> (525.7B views), <code>#newborn</code> (43.6B views), <code>#firsttimemom</code> (15.5B views).</span>
+            <a href="https://ns2.tiktokhashtags.com/hashtag/postpartum/" target="_blank" rel="noopener">https://ns2.tiktokhashtags.com/hashtag/postpartum/</a>
+          </li>
+        </ol>
+
+        <div class="sources-extra">
+          <div class="sources-extra-title">Additional clinical references</div>
+          <p style="margin: 0 0 10px; color: var(--ink-soft);">Not cited inline but useful for content / educational module agents:</p>
+          <ul>
+            <li>
+              <strong>StatPearls / NCBI Bookshelf</strong> — <em>Telogen Effluvium.</em> Clinical reference for the underlying mechanism. Acute telogen effluvium resolves in 95% of cases. <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK430848/" target="_blank" rel="noopener">link</a>
+            </li>
+            <li>
+              <strong>University of Utah Health</strong> — <em>The Scoop on Postpartum Hair Loss: Why It Occurs and How to Cope.</em> <a href="https://healthcare.utah.edu/healthfeed/2022/10/scoop-postpartum-hair-loss-why-it-occurs-and-how-cope" target="_blank" rel="noopener">link</a>
+            </li>
+            <li>
+              <strong>News-Medical.net</strong> — <em>Postpartum Hair Loss: Causes, Timeline, and When to Worry.</em> <a href="https://www.news-medical.net/health/Postpartum-Hair-Loss-Causes-Timeline-and-When-to-Worry.aspx" target="_blank" rel="noopener">link</a>
+            </li>
+            <li>
+              <strong>Parents.com</strong> — <em>Everything You Need to Know About Postpartum Shedding.</em> Notes that up to 90% of birthing parents experience some level of shedding. <a href="https://www.parents.com/what-to-know-about-postpartum-shedding-according-to-experts-11880189" target="_blank" rel="noopener">link</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "Version": 1.0,
+  "Metadata": {
+    "Project": "Petalo",
+    "Description": "petal_bloom — slow rise 0 → 0.7 over 600ms, capped by a transient. Tech §6.2. Milestone reveal + paywall trial start.",
+    "Author": "Petalo"
+  },
+  "Pattern": [
+    {
+      "Event": {
+        "Time": 0.0,
+        "EventType": "HapticContinuous",
+        "EventDuration": 0.6,
+        "EventParameters": [
+          { "ParameterID": "HapticIntensity", "ParameterValue": 0.0 },
+          { "ParameterID": "HapticSharpness", "ParameterValue": 0.20 }
+        ]
+      }
+    },
+    {
+      "ParameterCurve": {
+        "ParameterID": "HapticIntensityControl",
+        "Time": 0.0,
+        "ParameterCurveControlPoints": [
+          { "Time": 0.0, "ParameterValue": 0.0 },
+          { "Time": 0.4, "ParameterValue": 0.35 },
+          { "Time": 0.6, "ParameterValue": 0.70 }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "Time": 0.62,
+        "EventType": "HapticTransient",
+        "EventParameters": [
+          { "ParameterID": "HapticIntensity", "ParameterValue": 0.55 },
+          { "ParameterID": "HapticSharpness", "ParameterValue": 0.30 }
+        ]
+      }
+    }
+  ]
+}

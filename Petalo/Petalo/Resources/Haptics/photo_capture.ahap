@@ -1,0 +1,41 @@
+{
+  "Version": 1.0,
+  "Metadata": {
+    "Project": "Petalo",
+    "Description": "photo_capture — soft transient + 200ms continuous wash. Tech §6.2. Replaces missing acoustic feedback of silent shutter (S-PH-02).",
+    "Author": "Petalo"
+  },
+  "Pattern": [
+    {
+      "Event": {
+        "Time": 0.0,
+        "EventType": "HapticTransient",
+        "EventParameters": [
+          { "ParameterID": "HapticIntensity", "ParameterValue": 0.55 },
+          { "ParameterID": "HapticSharpness", "ParameterValue": 0.50 }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "Time": 0.02,
+        "EventType": "HapticContinuous",
+        "EventDuration": 0.20,
+        "EventParameters": [
+          { "ParameterID": "HapticIntensity", "ParameterValue": 0.30 },
+          { "ParameterID": "HapticSharpness", "ParameterValue": 0.20 }
+        ]
+      }
+    },
+    {
+      "ParameterCurve": {
+        "ParameterID": "HapticIntensityControl",
+        "Time": 0.02,
+        "ParameterCurveControlPoints": [
+          { "Time": 0.0, "ParameterValue": 0.30 },
+          { "Time": 0.20, "ParameterValue": 0.0 }
+        ]
+      }
+    }
+  ]
+}

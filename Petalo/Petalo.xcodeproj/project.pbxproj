@@ -1,0 +1,770 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BBC0000000000000000000A0 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = BBB0000000000000000000A0 /* Lottie */; };
+		BBC0000000000000000000A1 /* Pow in Frameworks */ = {isa = PBXBuildFile; productRef = BBB0000000000000000000A1 /* Pow */; };
+		BBC0000000000000000000A3 /* SuperwallKit in Frameworks */ = {isa = PBXBuildFile; productRef = BBB0000000000000000000A3 /* SuperwallKit */; };
+		BBC0000000000000000000A4 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = BBB0000000000000000000A4 /* RevenueCat */; };
+		BBC0000000000000000000A5 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = BBB0000000000000000000A5 /* Sentry */; };
+		BBC0000000000000000000A6 /* TelemetryDeck in Frameworks */ = {isa = PBXBuildFile; productRef = BBB0000000000000000000A6 /* TelemetryDeck */; };
+		BBC0000000000000000000A7 /* Defaults in Frameworks */ = {isa = PBXBuildFile; productRef = BBB0000000000000000000A7 /* Defaults */; };
+		BBC0000000000000000000A8 /* Inject in Frameworks */ = {isa = PBXBuildFile; productRef = BBB0000000000000000000A8 /* Inject */; };
+		BBC0000000000000000000A9 /* ViewInspector in Frameworks */ = {isa = PBXBuildFile; productRef = BBB0000000000000000000A9 /* ViewInspector */; };
+		BBC0000000000000000000B0 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = BBB0000000000000000000B0 /* RevenueCatUI */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B7C29D042FBA4CBE003E02AE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B7C29CED2FBA4CBD003E02AE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B7C29CF42FBA4CBD003E02AE;
+			remoteInfo = Petalo;
+		};
+		B7C29D0E2FBA4CBE003E02AE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B7C29CED2FBA4CBD003E02AE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B7C29CF42FBA4CBD003E02AE;
+			remoteInfo = Petalo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B7C29CF52FBA4CBD003E02AE /* Petalo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Petalo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7C29D032FBA4CBE003E02AE /* PetaloTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PetaloTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7C29D0D2FBA4CBE003E02AE /* PetaloUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PetaloUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BBD0000000000000000000A0 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		BBD0000000000000000000A1 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		BBD0000000000000000000A2 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		BBD0000000000000000000A3 /* Local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		BBE0000000000000000000A0 /* Exceptions for "Petalo" folder in "Petalo" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = B7C29CF42FBA4CBD003E02AE /* Petalo */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		B7C29CF72FBA4CBD003E02AE /* Petalo */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BBE0000000000000000000A0 /* Exceptions for "Petalo" folder in "Petalo" target */,
+			);
+			path = Petalo;
+			sourceTree = "<group>";
+		};
+		B7C29D062FBA4CBE003E02AE /* PetaloTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PetaloTests;
+			sourceTree = "<group>";
+		};
+		B7C29D102FBA4CBE003E02AE /* PetaloUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PetaloUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B7C29CF22FBA4CBD003E02AE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBC0000000000000000000A0 /* Lottie in Frameworks */,
+				BBC0000000000000000000A1 /* Pow in Frameworks */,
+				BBC0000000000000000000A3 /* SuperwallKit in Frameworks */,
+				BBC0000000000000000000A4 /* RevenueCat in Frameworks */,
+				BBC0000000000000000000B0 /* RevenueCatUI in Frameworks */,
+				BBC0000000000000000000A5 /* Sentry in Frameworks */,
+				BBC0000000000000000000A6 /* TelemetryDeck in Frameworks */,
+				BBC0000000000000000000A7 /* Defaults in Frameworks */,
+				BBC0000000000000000000A8 /* Inject in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7C29D002FBA4CBE003E02AE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBC0000000000000000000A9 /* ViewInspector in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7C29D0A2FBA4CBE003E02AE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B7C29CEC2FBA4CBD003E02AE = {
+			isa = PBXGroup;
+			children = (
+				B7C29CF72FBA4CBD003E02AE /* Petalo */,
+				BBD0000000000000000000B0 /* Config */,
+				B7C29D062FBA4CBE003E02AE /* PetaloTests */,
+				B7C29D102FBA4CBE003E02AE /* PetaloUITests */,
+				B7C29CF62FBA4CBD003E02AE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B7C29CF62FBA4CBD003E02AE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B7C29CF52FBA4CBD003E02AE /* Petalo.app */,
+				B7C29D032FBA4CBE003E02AE /* PetaloTests.xctest */,
+				B7C29D0D2FBA4CBE003E02AE /* PetaloUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BBD0000000000000000000B0 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				BBD0000000000000000000A0 /* Shared.xcconfig */,
+				BBD0000000000000000000A1 /* Debug.xcconfig */,
+				BBD0000000000000000000A2 /* Release.xcconfig */,
+				BBD0000000000000000000A3 /* Local.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B7C29CF42FBA4CBD003E02AE /* Petalo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B7C29D172FBA4CBE003E02AE /* Build configuration list for PBXNativeTarget "Petalo" */;
+			buildPhases = (
+				B7C29CF12FBA4CBD003E02AE /* Sources */,
+				B7C29CF22FBA4CBD003E02AE /* Frameworks */,
+				B7C29CF32FBA4CBD003E02AE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B7C29CF72FBA4CBD003E02AE /* Petalo */,
+			);
+			name = Petalo;
+			packageProductDependencies = (
+				BBB0000000000000000000A0 /* Lottie */,
+				BBB0000000000000000000A1 /* Pow */,
+				BBB0000000000000000000A3 /* SuperwallKit */,
+				BBB0000000000000000000A4 /* RevenueCat */,
+				BBB0000000000000000000B0 /* RevenueCatUI */,
+				BBB0000000000000000000A5 /* Sentry */,
+				BBB0000000000000000000A6 /* TelemetryDeck */,
+				BBB0000000000000000000A7 /* Defaults */,
+				BBB0000000000000000000A8 /* Inject */,
+			);
+			productName = Petalo;
+			productReference = B7C29CF52FBA4CBD003E02AE /* Petalo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B7C29D022FBA4CBE003E02AE /* PetaloTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B7C29D1A2FBA4CBE003E02AE /* Build configuration list for PBXNativeTarget "PetaloTests" */;
+			buildPhases = (
+				B7C29CFF2FBA4CBE003E02AE /* Sources */,
+				B7C29D002FBA4CBE003E02AE /* Frameworks */,
+				B7C29D012FBA4CBE003E02AE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B7C29D052FBA4CBE003E02AE /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B7C29D062FBA4CBE003E02AE /* PetaloTests */,
+			);
+			name = PetaloTests;
+			packageProductDependencies = (
+				BBB0000000000000000000A9 /* ViewInspector */,
+			);
+			productName = PetaloTests;
+			productReference = B7C29D032FBA4CBE003E02AE /* PetaloTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B7C29D0C2FBA4CBE003E02AE /* PetaloUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B7C29D1D2FBA4CBE003E02AE /* Build configuration list for PBXNativeTarget "PetaloUITests" */;
+			buildPhases = (
+				B7C29D092FBA4CBE003E02AE /* Sources */,
+				B7C29D0A2FBA4CBE003E02AE /* Frameworks */,
+				B7C29D0B2FBA4CBE003E02AE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B7C29D0F2FBA4CBE003E02AE /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B7C29D102FBA4CBE003E02AE /* PetaloUITests */,
+			);
+			name = PetaloUITests;
+			packageProductDependencies = (
+			);
+			productName = PetaloUITests;
+			productReference = B7C29D0D2FBA4CBE003E02AE /* PetaloUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B7C29CED2FBA4CBD003E02AE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1630;
+				LastUpgradeCheck = 1630;
+				TargetAttributes = {
+					B7C29CF42FBA4CBD003E02AE = {
+						CreatedOnToolsVersion = 16.3;
+					};
+					B7C29D022FBA4CBE003E02AE = {
+						CreatedOnToolsVersion = 16.3;
+						TestTargetID = B7C29CF42FBA4CBD003E02AE;
+					};
+					B7C29D0C2FBA4CBE003E02AE = {
+						CreatedOnToolsVersion = 16.3;
+						TestTargetID = B7C29CF42FBA4CBD003E02AE;
+					};
+				};
+			};
+			buildConfigurationList = B7C29CF02FBA4CBD003E02AE /* Build configuration list for PBXProject "Petalo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B7C29CEC2FBA4CBD003E02AE;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				BBA0000000000000000000A0 /* XCRemoteSwiftPackageReference "lottie-spm" */,
+				BBA0000000000000000000A1 /* XCRemoteSwiftPackageReference "Pow" */,
+				BBA0000000000000000000A3 /* XCRemoteSwiftPackageReference "Superwall-iOS" */,
+				BBA0000000000000000000A4 /* XCRemoteSwiftPackageReference "purchases-ios" */,
+				BBA0000000000000000000A5 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+				BBA0000000000000000000A6 /* XCRemoteSwiftPackageReference "SwiftSDK" */,
+				BBA0000000000000000000A7 /* XCRemoteSwiftPackageReference "Defaults" */,
+				BBA0000000000000000000A8 /* XCRemoteSwiftPackageReference "Inject" */,
+				BBA0000000000000000000A9 /* XCRemoteSwiftPackageReference "ViewInspector" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B7C29CF62FBA4CBD003E02AE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B7C29CF42FBA4CBD003E02AE /* Petalo */,
+				B7C29D022FBA4CBE003E02AE /* PetaloTests */,
+				B7C29D0C2FBA4CBE003E02AE /* PetaloUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B7C29CF32FBA4CBD003E02AE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7C29D012FBA4CBE003E02AE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7C29D0B2FBA4CBE003E02AE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B7C29CF12FBA4CBD003E02AE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7C29CFF2FBA4CBE003E02AE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7C29D092FBA4CBE003E02AE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B7C29D052FBA4CBE003E02AE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B7C29CF42FBA4CBD003E02AE /* Petalo */;
+			targetProxy = B7C29D042FBA4CBE003E02AE /* PBXContainerItemProxy */;
+		};
+		B7C29D0F2FBA4CBE003E02AE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B7C29CF42FBA4CBD003E02AE /* Petalo */;
+			targetProxy = B7C29D0E2FBA4CBE003E02AE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B7C29D152FBA4CBE003E02AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = GY297M989G;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B7C29D162FBA4CBE003E02AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = GY297M989G;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		B7C29D182FBA4CBE003E02AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BBD0000000000000000000A3 /* Local.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Petalo/Petalo.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GY297M989G;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Petalo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Petalo;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = spensersembrat.Petalo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG INJECTION_ENABLED";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B7C29D192FBA4CBE003E02AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BBD0000000000000000000A2 /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Petalo/Petalo.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GY297M989G;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Petalo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Petalo;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = spensersembrat.Petalo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B7C29D1B2FBA4CBE003E02AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GY297M989G;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = spensersembrat.PetaloTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Petalo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Petalo";
+			};
+			name = Debug;
+		};
+		B7C29D1C2FBA4CBE003E02AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GY297M989G;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = spensersembrat.PetaloTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Petalo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Petalo";
+			};
+			name = Release;
+		};
+		B7C29D1E2FBA4CBE003E02AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GY297M989G;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = spensersembrat.PetaloUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Petalo;
+			};
+			name = Debug;
+		};
+		B7C29D1F2FBA4CBE003E02AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GY297M989G;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = spensersembrat.PetaloUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Petalo;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B7C29CF02FBA4CBD003E02AE /* Build configuration list for PBXProject "Petalo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B7C29D152FBA4CBE003E02AE /* Debug */,
+				B7C29D162FBA4CBE003E02AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B7C29D172FBA4CBE003E02AE /* Build configuration list for PBXNativeTarget "Petalo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B7C29D182FBA4CBE003E02AE /* Debug */,
+				B7C29D192FBA4CBE003E02AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B7C29D1A2FBA4CBE003E02AE /* Build configuration list for PBXNativeTarget "PetaloTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B7C29D1B2FBA4CBE003E02AE /* Debug */,
+				B7C29D1C2FBA4CBE003E02AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B7C29D1D2FBA4CBE003E02AE /* Build configuration list for PBXNativeTarget "PetaloUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B7C29D1E2FBA4CBE003E02AE /* Debug */,
+				B7C29D1F2FBA4CBE003E02AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BBA0000000000000000000A0 /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.5.0;
+			};
+		};
+		BBA0000000000000000000A1 /* XCRemoteSwiftPackageReference "Pow" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/movingparts-io/Pow.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+		BBA0000000000000000000A3 /* XCRemoteSwiftPackageReference "Superwall-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/superwall/Superwall-iOS.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.0.0;
+			};
+		};
+		BBA0000000000000000000A4 /* XCRemoteSwiftPackageReference "purchases-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
+		BBA0000000000000000000A5 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+		BBA0000000000000000000A6 /* XCRemoteSwiftPackageReference "SwiftSDK" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/TelemetryDeck/SwiftSDK.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+		BBA0000000000000000000A7 /* XCRemoteSwiftPackageReference "Defaults" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/Defaults.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+		BBA0000000000000000000A8 /* XCRemoteSwiftPackageReference "Inject" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/krzysztofzablocki/Inject.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+		BBA0000000000000000000A9 /* XCRemoteSwiftPackageReference "ViewInspector" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/nalexn/ViewInspector.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.10.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BBB0000000000000000000A0 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBA0000000000000000000A0 /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
+		};
+		BBB0000000000000000000A1 /* Pow */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBA0000000000000000000A1 /* XCRemoteSwiftPackageReference "Pow" */;
+			productName = Pow;
+		};
+		BBB0000000000000000000A3 /* SuperwallKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBA0000000000000000000A3 /* XCRemoteSwiftPackageReference "Superwall-iOS" */;
+			productName = SuperwallKit;
+		};
+		BBB0000000000000000000A4 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBA0000000000000000000A4 /* XCRemoteSwiftPackageReference "purchases-ios" */;
+			productName = RevenueCat;
+		};
+		BBB0000000000000000000A5 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBA0000000000000000000A5 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
+		};
+		BBB0000000000000000000A6 /* TelemetryDeck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBA0000000000000000000A6 /* XCRemoteSwiftPackageReference "SwiftSDK" */;
+			productName = TelemetryDeck;
+		};
+		BBB0000000000000000000A7 /* Defaults */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBA0000000000000000000A7 /* XCRemoteSwiftPackageReference "Defaults" */;
+			productName = Defaults;
+		};
+		BBB0000000000000000000A8 /* Inject */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBA0000000000000000000A8 /* XCRemoteSwiftPackageReference "Inject" */;
+			productName = Inject;
+		};
+		BBB0000000000000000000A9 /* ViewInspector */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBA0000000000000000000A9 /* XCRemoteSwiftPackageReference "ViewInspector" */;
+			productName = ViewInspector;
+		};
+		BBB0000000000000000000B0 /* RevenueCatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBA0000000000000000000A4 /* XCRemoteSwiftPackageReference "purchases-ios" */;
+			productName = RevenueCatUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B7C29CED2FBA4CBD003E02AE /* Project object */;
+}

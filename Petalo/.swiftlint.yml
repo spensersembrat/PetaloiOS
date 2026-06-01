@@ -1,0 +1,93 @@
+# Petalo — SwiftLint configuration
+# Source of truth: docs/TECHNICAL_ARCHITECTURE.md §11
+#
+# Goals:
+#  • Catch obvious cruft (force-unwraps, force-tries, dead code)
+#  • Keep brand-critical rules custom (no print, no Photos.framework imports)
+#  • Stay quiet on intentional SwiftUI patterns (trailing closure noise, etc.)
+
+included:
+  - Petalo
+
+excluded:
+  - Petalo/Resources
+  - .build
+  - DerivedData
+
+disabled_rules:
+  - trailing_comma
+  - identifier_name
+  - line_length
+  - multiple_closures_with_trailing_closure
+  - opening_brace
+
+opt_in_rules:
+  - empty_count
+  - empty_string
+  - force_unwrapping
+  - implicit_return
+  - last_where
+  - lower_acl_than_parent
+  - modifier_order
+  - sorted_first_last
+  - toggle_bool
+  - unneeded_parentheses_in_closure_argument
+  - vertical_whitespace_closing_braces
+  - yoda_condition
+
+force_cast: error
+force_try: error
+force_unwrapping:
+  severity: warning
+
+function_body_length:
+  warning: 80
+  error: 160
+
+type_body_length:
+  warning: 400
+  error: 700
+
+file_length:
+  warning: 600
+  error: 1200
+
+cyclomatic_complexity:
+  ignores_case_statements: true
+  warning: 12
+  error: 20
+
+custom_rules:
+  # Tech §16 / Brand §0 — we promise no Photos library access. Ever.
+  no_photos_framework:
+    name: "Forbidden: Photos.framework"
+    regex: '^import\s+Photos(UI)?\b'
+    message: "Petalo never imports Photos. We never see the user's library. See docs/TECHNICAL_ARCHITECTURE.md §16.2."
+    severity: error
+
+  # Tech §11 — use os.Logger, never print.
+  no_print:
+    name: "Use os.Logger instead of print"
+    regex: '(^|\s)print\('
+    message: "Use `Logger(subsystem:category:)` instead of print(). See docs/TECHNICAL_ARCHITECTURE.md §11."
+    severity: warning
+
+  # Tech §6 — never trigger a haptic without going through HapticEngine.
+  no_direct_haptic:
+    name: "Use HapticEngine, not UIImpactFeedbackGenerator directly"
+    regex: 'UIImpactFeedbackGenerator\('
+    message: "Trigger haptics via HapticEngine.shared.play(_:). The engine handles AHAP + fallback + reduce-haptics. See docs/TECHNICAL_ARCHITECTURE.md §6."
+    severity: warning
+    excluded:
+      - "Petalo/Core/Haptics/HapticEngine.swift"
+
+  # Brand §0 — soft language, no clinical words. Surface anything that smells off.
+  brand_forbidden_words:
+    name: "Brand voice forbidden vocabulary"
+    regex: '(?i)\b(alopecia|condition|treat|cure|diagnose|patient|sufferer)\b'
+    message: "Brand §0 forbids clinical vocabulary in shipping copy. If this is internal-only, mark with // BRAND-OK."
+    severity: warning
+    excluded:
+      - "Petalo/**/*.swift"  # warn-only; checks run on docs + strings catalogs eventually.
+
+reporter: "xcode"

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+        Petalo Info.plist
+        Source of truth: docs/TECHNICAL_ARCHITECTURE.md §10 (permissions) +
+                         §13 (privacy manifest companion).
+
+        Custom keys at the bottom are read by Core/* services at startup.
+        Values come from .xcconfig (see Config/Debug.xcconfig). DO NOT commit
+        real secrets here — keep PLACEHOLDER in source and set real values via
+        Xcode Cloud environment variables or a local .xcconfig override.
+    -->
+
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundleDisplayName</key>
+    <string>Petalo</string>
+    <key>CFBundlePackageType</key>
+    <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(MARKETING_VERSION)</string>
+    <key>CFBundleVersion</key>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string></string>
+    </dict>
+
+    <!-- Brand §13.5 / Tech §2.1 — iPhone only, portrait primary -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <!-- Tech §10 permissions. We DO NOT request Photo Library access. -->
+    <key>NSCameraUsageDescription</key>
+    <string>Petalo uses the camera to capture your weekly photo. Photos stay on your iPhone — we never see them.</string>
+
+    <!-- ============================================================
+         Third-party SDK keys. Replace PLACEHOLDER values in your
+         local override .xcconfig (or via Xcode Cloud env vars).
+         See docs/BUILD_SETUP.md for the full key-procurement checklist
+         (Checklist P1-7).
+         ============================================================ -->
+    <key>RevenueCatAPIKey</key>
+    <string>$(REVENUECAT_API_KEY)</string>
+    <key>SuperwallAPIKey</key>
+    <string>$(SUPERWALL_API_KEY)</string>
+    <key>SentryDSN</key>
+    <string>$(SENTRY_DSN)</string>
+    <key>TelemetryDeckAppID</key>
+    <string>$(TELEMETRYDECK_APP_ID)</string>
+</dict>
+</plist>

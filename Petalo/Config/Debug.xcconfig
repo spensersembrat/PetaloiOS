@@ -1,0 +1,13 @@
+// Petalo — Debug.xcconfig
+#include "Shared.xcconfig"
+
+// DEBUG-only overrides. Add a local-only file `Local.xcconfig` (gitignored)
+// with real SDK keys if you want to test paid flows on a dev build, e.g.:
+//
+//   #include "Debug.xcconfig"
+//   REVENUECAT_API_KEY = appl_xxxxxxxxxxxxx
+//   SUPERWALL_API_KEY  = pk_xxxxxxxxxxxxx
+//
+// Then point the Debug build configuration at Local.xcconfig instead.
+
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) DEBUG INJECTION_ENABLED
