@@ -40,7 +40,7 @@ The code is already wired correctly. This document is purely the dashboard
 
 1. Sign in to [appstoreconnect.apple.com](https://appstoreconnect.apple.com).
 2. Apps → Petalo. (Create the app record first if not present; bundle ID
-   must match `spensersembrat.Petalo` — see `Config/Shared.xcconfig`.)
+   must match `com.sorallc.petalo` — see `Config/Shared.xcconfig`.)
 3. Sidebar → **Monetization → Subscriptions**.
 4. Create subscription group **`Petalo Pro`** (or reuse if exists).
 5. Inside the group, create two auto-renewable subscriptions:
@@ -82,7 +82,7 @@ The code is already wired correctly. This document is purely the dashboard
 1. Sign in to [app.revenuecat.com](https://app.revenuecat.com).
 2. Create a project named **Petalo** (or reuse).
 3. **Apps → Add new app → iOS**.
-   - Bundle ID: `spensersembrat.Petalo` (must match Step 1)
+   - Bundle ID: `com.sorallc.petalo` (must match Step 1)
    - App Store Connect App-Specific Shared Secret: generate in ASC
      (App → App Information → App-Specific Shared Secret) and paste here.
      This is what lets RC validate receipts against Apple's servers.

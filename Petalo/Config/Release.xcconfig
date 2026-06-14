@@ -1,7 +1,20 @@
 // Petalo — Release.xcconfig
 #include "Shared.xcconfig"
 
-// Release builds expect real keys, injected at CI time via Xcode Cloud
-// environment variables (Tech §14). Until configure() can succeed, the
-// related services silently no-op, so the app still builds + ships — it just
-// won't show paywalls or report telemetry until keys are wired.
+// Pull the gitignored real SDK keys (REVENUECAT_API_KEY, SENTRY_DSN, etc.)
+// into the App Store build. `#include?` is an OPTIONAL include: on a CI box
+// that doesn't have Local.xcconfig, Release still builds and falls back to
+// the PLACEHOLDER values from Shared.xcconfig (services no-op gracefully).
+//
+// IMPORTANT: for production, Local.xcconfig must hold the RevenueCat
+// PRODUCTION key (appl_…), not the test_… Test Store key. A single appl_
+// key is correct for BOTH sandbox testing and the live App Store build —
+// the environment is decided by the receipt, not the key.
+#include? "Local.xcconfig"
+
+// Local.xcconfig pulls in Debug.xcconfig, which defines DEBUG /
+// INJECTION_ENABLED. Those must NEVER ship in an App Store build, so clear
+// the flag here. This is the last assignment in the resolved file, so it
+// wins regardless of the include order above. (Alternatively, inject keys
+// via Xcode Cloud env vars per Tech §14 and drop the include above.)
+SWIFT_ACTIVE_COMPILATION_CONDITIONS =

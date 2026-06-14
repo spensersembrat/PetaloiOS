@@ -13,16 +13,6 @@ import SwiftUI
 import SwiftData
 import Defaults
 
-#if DEBUG
-extension Notification.Name {
-    /// Posted by DebugTimeTravelView's "Restart onboarding" action.
-    /// AppRouter listens and forces the route back to `.splash` so the
-    /// full launch reducer runs again (which, with `hasCompletedOnboarding`
-    /// freshly false, lands on `.onboarding`). DEBUG-only signal.
-    static let petaloRestartOnboarding = Notification.Name("petalo.debug.restartOnboarding")
-}
-#endif
-
 struct AppRouter: View {
 
     @Environment(\.hasActiveEntitlement) private var hasActiveEntitlement
@@ -71,14 +61,11 @@ struct AppRouter: View {
         }
         .animation(.easeInOut(duration: PetaloMotion.standardDuration), value: route)
         .background(PetaloColors.Quiet.background.ignoresSafeArea())
-        #if DEBUG
-        // Reset to splash whenever the debug "Restart onboarding" action
-        // fires. Splash's .task runs again → bootRoute reads the freshly
-        // cleared `hasCompletedOnboarding` flag and routes to onboarding.
-        .onReceive(NotificationCenter.default.publisher(for: .petaloRestartOnboarding)) { _ in
+        // After Settings → Delete my data (or debug restart), splash re-runs
+        // bootRoute with `hasCompletedOnboarding == false`.
+        .onReceive(NotificationCenter.default.publisher(for: .petaloResetToOnboarding)) { _ in
             transition(to: .splash)
         }
-        #endif
     }
 
     // MARK: - Routing
@@ -104,11 +91,20 @@ struct AppRouter: View {
 
         await SubscriptionService.shared.refreshEntitlement()
 
+        // Read entitlement state directly from the service, NOT from the
+        // `@Environment(\.hasActiveEntitlement)` copy: the environment value
+        // is captured when this view first rendered (false), and the `.task`
+        // closure keeps that stale value across the `await` above. After
+        // refreshEntitlement() the service is the source of truth that's
+        // actually current — using the environment here routes a paid user
+        // to the paywall on every cold launch.
+        let isEntitled = SubscriptionService.shared.hasActiveEntitlement
+
         let target: AppRoute
         if !Defaults[.hasCompletedOnboarding] {
             target = .onboarding
             AnalyticsService.shared.track(.appLaunch(routedTo: "onboarding"))
-        } else if !hasActiveEntitlement {
+        } else if !isEntitled {
             target = .softKillPaywall
             AnalyticsService.shared.track(.appLaunch(routedTo: "softkill"))
         } else {

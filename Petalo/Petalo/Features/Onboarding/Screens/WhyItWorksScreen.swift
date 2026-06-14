@@ -199,18 +199,19 @@ private struct PillarRow: View {
         }
     }
 
-    /// Soft cream card with a 1px peach-tinted hairline. Same posture
-    /// as the empty-state cards on the in-app tabs so the visual
-    /// vocabulary the user is about to see in the actual product
-    /// gets established here in onboarding.
+    /// Card surface. The previous translucent cream-on-cream fill nearly
+    /// vanished against the cream gradient, so the rows read as floating
+    /// text. We now sit the card on a near-opaque white-cream fill with a
+    /// firmer peach hairline and a slightly deeper shadow so each pillar
+    /// reads as a distinct, lifted card.
     private var cardBackground: some View {
         RoundedRectangle(cornerRadius: 20, style: .continuous)
-            .fill(PetaloColors.Bloom.cream.opacity(0.55))
+            .fill(Color.white.opacity(0.85))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .stroke(PetaloColors.Bloom.peach.opacity(0.45), lineWidth: 0.5)
+                    .stroke(PetaloColors.Bloom.peach.opacity(0.7), lineWidth: 1)
             )
-            .shadow(color: PetaloColors.Bloom.roseDeep.opacity(0.04), radius: 8, x: 0, y: 3)
+            .shadow(color: PetaloColors.Bloom.roseDeep.opacity(0.10), radius: 12, x: 0, y: 4)
     }
 }
 

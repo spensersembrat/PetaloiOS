@@ -50,8 +50,22 @@ struct WeeksPostpartumScreen: View {
                 }
             },
             footer: {
-                Button("Continue", action: onContinue)
-                    .buttonStyle(.petaloPrimary)
+                VStack(spacing: PetaloSpacing.xs) {
+                    Button("Continue", action: onContinue)
+                        .buttonStyle(.petaloPrimary)
+
+                    // Soft escape hatch, mirroring the "Show me resources"
+                    // secondary on the PPD check-in. Skipping drops in the
+                    // most common starting point (~8 weeks postpartum) so the
+                    // plan still personalizes sensibly; she can refine it later.
+                    Button("Skip for now") {
+                        HapticEngine.shared.fire(.petalTapSecondary)
+                        weeks = 8
+                        onContinue()
+                    }
+                    .buttonStyle(.petaloSecondary)
+                    .foregroundStyle(BloomMood.cream.inkSoft)
+                }
             }
         )
     }

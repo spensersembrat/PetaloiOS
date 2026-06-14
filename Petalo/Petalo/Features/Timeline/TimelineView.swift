@@ -48,12 +48,6 @@ struct TimelineView: View {
     /// angle and the user can take new photos for any head location.
     @State private var pendingCaptureAngle: CaptureRequest?
 
-    /// Learn module to present from the trend recommendation card.
-    /// Sheet (not navigation push) so the user stays anchored on the
-    /// Timeline tab — the trendline they were just reading is right
-    /// behind the sheet on dismiss.
-    @State private var trendRecommendationArticle: LearnModule?
-
     /// Synthetic timeline used by ExampleTimelineCard. Built once and
     /// reused for both the Compare and Scrubber examples so the user
     /// sees the same six weeks in both surfaces (consistency reinforces
@@ -90,7 +84,7 @@ struct TimelineView: View {
     }
 
     var body: some View {
-        Group {
+        PetaloHeaderScrollView("Timeline") {
             if photos.isEmpty {
                 emptyState
             } else {
@@ -98,8 +92,7 @@ struct TimelineView: View {
             }
         }
         .background(pageBackground.ignoresSafeArea())
-        .navigationTitle("Timeline")
-        .navigationBarTitleDisplayMode(.large)
+        .toolbar(.hidden, for: .navigationBar)
         // Compare + Scrub launches live in `PhotoToolsCard` at the top of
         // the grid content (more discoverable than a tiny header button).
         .safeAreaInset(edge: .bottom, alignment: .trailing) {
@@ -150,14 +143,6 @@ struct TimelineView: View {
         }
         .fullScreenCover(item: $pendingCaptureAngle) { request in
             PhotoCaptureCoordinator(week: currentWeek, angle: request.angle)
-        }
-        // Trend recommendation → Learn article. Sheet keeps Timeline
-        // in the background so the user pops back to the same chart
-        // they were just reading about.
-        .sheet(item: $trendRecommendationArticle) { module in
-            NavigationStack {
-                LearnArticleView(module: module)
-            }
         }
         #if DEBUG
         .navigationDestination(item: $debugSinglePhoto) { photo in
@@ -257,106 +242,79 @@ struct TimelineView: View {
     /// unlock-threshold debug button "did nothing" because the chart
     /// only ever rendered on the photos-existing branch.
     private var emptyState: some View {
-        ScrollView {
-            VStack(spacing: PetaloSpacing.lg) {
-                TimelineShedHistoryCard(logs: shedLogs)
-                    .cardEntrance(index: 0)
+        VStack(spacing: PetaloSpacing.lg) {
+            TimelineShedHistoryCard(logs: shedLogs)
+                .cardEntrance(index: 0)
 
-                // Recommendation sits immediately below the chart so
-                // the user reads "here's your trend" → "here's what
-                // we'd say about it" as one continuous beat.
-                if let recommendation = currentRecommendation {
-                    TrendRecommendationCard(
-                        recommendation: recommendation,
-                        onOpenArticle: { trendRecommendationArticle = $0 }
-                    )
+            if !exampleDismissed {
+                exampleCard
                     .cardEntrance(index: 1)
-                }
-
-                if !exampleDismissed {
-                    exampleCard
-                        .cardEntrance(index: 2)
-                }
-
-                VStack(spacing: PetaloSpacing.lg) {
-                    PetalMark(size: 72, rotation: .degrees(-6))
-                    Text("You'll see your timeline here once you take your first photo.")
-                        .font(PetaloTypography.Bloom.title(20))
-                        .foregroundStyle(PetaloColors.Quiet.label)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, PetaloSpacing.xl)
-                    Text("Same time, same place. About 60 seconds.")
-                        .font(.system(.subheadline, design: .default))
-                        .foregroundStyle(PetaloColors.Quiet.labelSecondary)
-                    Button(action: handleTakePhoto) {
-                        Text("Take it")
-                    }
-                    .buttonStyle(.petaloPrimary)
-                    .padding(.horizontal, PetaloSpacing.xl)
-                    .padding(.top, PetaloSpacing.md)
-                }
-                .padding(.top, PetaloSpacing.lg)
-                .padding(.bottom, 96) // breathing room above the FAB
-                .cardEntrance(index: 3)
             }
-            .padding(.horizontal, PetaloSpacing.screenHorizontal)
-            .padding(.top, PetaloSpacing.md)
+
+            VStack(spacing: PetaloSpacing.lg) {
+                PetalMark(size: 72, rotation: .degrees(-6))
+                Text("You'll see your timeline here once you take your first photo.")
+                    .font(PetaloTypography.Bloom.title(20))
+                    .foregroundStyle(PetaloColors.Quiet.label)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, PetaloSpacing.xl)
+                Text("Same time, same place. About 60 seconds.")
+                    .font(.system(.subheadline, design: .default))
+                    .foregroundStyle(PetaloColors.Quiet.labelSecondary)
+                Button(action: handleTakePhoto) {
+                    Text("Take it")
+                }
+                .buttonStyle(.petaloPrimary)
+                .padding(.horizontal, PetaloSpacing.xl)
+                .padding(.top, PetaloSpacing.md)
+            }
+            .padding(.top, PetaloSpacing.lg)
+            .padding(.bottom, 96) // breathing room above the FAB
+            .cardEntrance(index: 2)
         }
-        .scrollIndicators(.hidden)
+        .padding(.horizontal, PetaloSpacing.screenHorizontal)
+        .padding(.top, PetaloSpacing.md)
     }
 
     // MARK: - Grid content
 
     private var gridContent: some View {
-        ScrollView {
-            // Top-of-grid hero cards cascade in via `.cardEntrance`.
-            // The photo grid itself is intentionally NOT cascaded
-            // (cell-by-cell stagger on 30+ thumbnails would feel
-            // performative and would visibly defer scroll-into-view).
-            VStack(spacing: PetaloSpacing.lg) {
-                TimelineShedHistoryCard(logs: shedLogs)
-                    .cardEntrance(index: 0)
+        // Top-of-grid hero cards cascade in via `.cardEntrance`.
+        // The photo grid itself is intentionally NOT cascaded
+        // (cell-by-cell stagger on 30+ thumbnails would feel
+        // performative and would visibly defer scroll-into-view).
+        VStack(spacing: PetaloSpacing.lg) {
+            TimelineShedHistoryCard(logs: shedLogs)
+                .cardEntrance(index: 0)
 
-                // Same recommendation card as the empty state path —
-                // chart + recommendation are always paired.
-                if let recommendation = currentRecommendation {
-                    TrendRecommendationCard(
-                        recommendation: recommendation,
-                        onOpenArticle: { trendRecommendationArticle = $0 }
-                    )
-                    .cardEntrance(index: 1)
-                }
-
-                // Surfaces F-COMPARE + S-TL-SCRUB as explicit, recognizable
-                // tiles. Only renders when there's actually something to
-                // explore — Compare needs ≥2 photos in any angle to be
-                // meaningful, Scrub needs ≥2 in the *current* angle.
-                if photos.count >= 2 {
-                    PhotoToolsCard(
-                        onCompare: { showComparePicker = true },
-                        onScrub: { scrubberAngle = bestScrubAngle() }
-                    )
-                    .cardEntrance(index: 2)
-                }
-
-                if !exampleDismissed {
-                    exampleCard
-                        .cardEntrance(index: 3)
-                }
-
-                AngleSegmentedControl(
-                    selection: $selectedAngle,
-                    counts: angleCounts
+            // Surfaces F-COMPARE + S-TL-SCRUB as explicit, recognizable
+            // tiles. Only renders when there's actually something to
+            // explore — Compare needs ≥2 photos in any angle to be
+            // meaningful, Scrub needs ≥2 in the *current* angle.
+            if photos.count >= 2 {
+                PhotoToolsCard(
+                    onCompare: { showComparePicker = true },
+                    onScrub: { scrubberAngle = bestScrubAngle() }
                 )
-                .cardEntrance(index: 4)
-                photoGrid
-                    .cardEntrance(index: 5)
-                Color.clear.frame(height: 96)  // breathing room above FAB
+                .cardEntrance(index: 1)
             }
-            .padding(.horizontal, PetaloSpacing.screenHorizontal)
-            .padding(.vertical, PetaloSpacing.md)
+
+            if !exampleDismissed {
+                exampleCard
+                    .cardEntrance(index: 2)
+            }
+
+            AngleSegmentedControl(
+                selection: $selectedAngle,
+                counts: angleCounts
+            )
+            .cardEntrance(index: 3)
+            photoGrid
+                .cardEntrance(index: 4)
+            Color.clear.frame(height: 96)  // breathing room above FAB
         }
-        .scrollIndicators(.hidden)
+        .padding(.horizontal, PetaloSpacing.screenHorizontal)
+        .padding(.vertical, PetaloSpacing.md)
     }
 
     // MARK: - Example card
@@ -481,16 +439,6 @@ struct TimelineView: View {
     private var currentWeek: Int {
         guard let profile = profiles.first else { return 1 }
         return RecoveryCurveCalculator.currentRecoveryWeek(for: profile)
-    }
-
-    /// Trend-based recommendation derived from the user's shed logs.
-    /// Returns `nil` until there are ≥ 7 shedding-bearing days AND the
-    /// most recent log is within the last 24 hours (the recommendation
-    /// is about the past 2 days; stale data shouldn't trigger a card).
-    /// Same `unlockThreshold` the chart uses so the two surfaces unlock
-    /// in lockstep.
-    private var currentRecommendation: TrendRecommendation? {
-        TrendRecommendation.from(logs: shedLogs)
     }
 
     private var shouldShowFAB: Bool {

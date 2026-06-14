@@ -354,31 +354,9 @@ struct DebugTimeTravelView: View {
     /// OnboardingFlow could read an in-flight model state. Sync-write
     /// to SwiftData + Defaults completes before the notification fires.
     private func restartOnboarding() {
-        // 1. SwiftData wipe — profiles, photos, shed logs, milestones.
-        if let profile { modelContext.delete(profile) }
-        for p in photos { modelContext.delete(p) }
-        for s in shedLogs { modelContext.delete(s) }
-        for m in milestones { modelContext.delete(m) }
-        try? modelContext.save()
-
-        // 2. Defaults reset — every one-shot flag in the codebase.
-        Defaults[.hasCompletedOnboarding] = false
-        Defaults[.timelineExampleDismissed] = false
-        Defaults[.iCloudSyncPromptShown] = false
-        Defaults[.iCloudSyncEnabled] = false
-        Defaults[.coldLaunchCount] = 0
-        Defaults[.photoReminderEnabled] = false
-        Defaults[.photoReminderPromptShown] = false
-        Defaults[.debugDayOffsetDays] = 0
-
+        try? UserDataDeletion.wipeAllLocalData(in: modelContext)
         lastAction = "Restarting onboarding…"
-
-        // 3 + 4. Dismiss, then post — dispatched on the next runloop
-        // so SwiftUI commits the dismissal before AppRouter rebuilds.
-        dismiss()
-        DispatchQueue.main.async {
-            NotificationCenter.default.post(name: .petaloRestartOnboarding, object: nil)
-        }
+        UserDataDeletion.finishAndRestart(dismiss: { dismiss() })
     }
 
     private func reseedAll() {

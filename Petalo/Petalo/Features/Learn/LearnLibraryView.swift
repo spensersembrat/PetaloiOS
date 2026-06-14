@@ -25,7 +25,7 @@ import SwiftUI
 struct LearnLibraryView: View {
 
     var body: some View {
-        ScrollView {
+        PetaloHeaderScrollView("Learn") {
             // Cascade-in granularity is the *section block*, not the
             // individual row card. A Learn library with 4 sections × 3
             // articles each = 12 row cards; staggering all 12 would
@@ -45,12 +45,11 @@ struct LearnLibraryView: View {
                 footerSpacer
             }
             .padding(.horizontal, PetaloSpacing.screenHorizontal)
-            .padding(.vertical, PetaloSpacing.lg)
+            .padding(.top, PetaloSpacing.xs)
+            .padding(.bottom, PetaloSpacing.lg)
         }
-        .scrollIndicators(.hidden)
         .background(pageBackground.ignoresSafeArea())
-        .navigationTitle("Learn")
-        .navigationBarTitleDisplayMode(.large)
+        .toolbar(.hidden, for: .navigationBar)
         .navigationDestination(for: LearnModule.self) { module in
             LearnArticleView(module: module)
         }

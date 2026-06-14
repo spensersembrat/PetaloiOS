@@ -6,9 +6,9 @@
 //  Models Prayer Lock's empathy → fact → mission ladder, but rewritten for
 //  postpartum hair recovery.
 //
-//      1. Empathy        rose mood,    PetalArrangement(.bouquet)
-//      2. Universal fact peach mood,   stat callout
-//      3. What we do     sage mood,    triad arrangement
+//      1. Empathy        rose mood,         PetalArrangement(.bouquet)
+//      2. Universal fact peach mood,        stat callout
+//      3. What we do     midnightWarm mood, triad arrangement
 //
 //  Each is its own InfoScreen with a tracked-once advance event. We
 //  vary the mood per beat so the user feels three distinct moments, not
@@ -34,7 +34,7 @@ enum PreMessageBeat: Int, CaseIterable, Identifiable {
         switch self {
         case .empathy:       return .rose
         case .universalFact: return .peach
-        case .whatWeDo:      return .sage
+        case .whatWeDo:      return .midnightWarm
         }
     }
 
@@ -120,7 +120,7 @@ struct PreMessageScreen: View {
             statBadge
         case .whatWeDo:
             PetalArrangement(layout: .triad,
-                             tint: PetaloColors.Bloom.sage,
+                             tint: PetaloColors.Bloom.peach,
                              size: 200)
         }
     }

@@ -43,6 +43,9 @@ struct TodayView: View {
     @State private var showSettings = false
     @State private var showPhotoCapture = false
     @State private var showPhotoReminderSheet = false
+    /// Trend recommendation → Learn article, presented as a sheet so the
+    /// user pops back to the same chart they were reading about.
+    @State private var trendRecommendationArticle: LearnModule?
     /// Drives `.navigationDestination(item:)` for the milestone-tap →
     /// RecoveryDetailView push. Setting this from the MilestoneTodayCard
     /// callback is how we trigger nav without wrapping the whole card in
@@ -79,7 +82,17 @@ struct TodayView: View {
     private var now: Date { AppClock.now }
 
     var body: some View {
-        ScrollView {
+        PetaloHeaderScrollView("Today") {
+            Button {
+                showSettings = true
+            } label: {
+                Image(systemName: "gearshape")
+                    .font(.system(size: 20, weight: .regular))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(PetaloColors.Bloom.inkSoft)
+            }
+            .accessibilityLabel("Settings")
+        } content: {
             // Each top-level card cascades in via `.cardEntrance(index:)`
             // so opening the Today tab reads as the page settling into
             // place. Indexes are assigned in top-to-bottom visual
@@ -121,15 +134,18 @@ struct TodayView: View {
                 TimelineShedHistoryCard(logs: shedLogs)
                     .cardEntrance(index: 4)
 
-                // "View suggestions" CTA — only renders when the
-                // trendline has actually produced a recommendation
-                // worth tapping into (≥ 7 logged shedding days +
-                // recent data). Otherwise we'd be selling a button
-                // that leads to a locked chart on Timeline.
-                if currentRecommendation != nil {
-                    ViewSuggestionsButton(onTap: handleViewSuggestions)
-                        .cardEntrance(index: 5)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                // Trend recommendation lives directly below the chart on
+                // the homepage (not on Timeline) — the user reads "here's
+                // your trend" → "here's what we'd say about it" as one
+                // beat. Only renders once the trendline has produced a
+                // recommendation (≥ 7 logged shedding days + recent data).
+                if let recommendation = currentRecommendation {
+                    TrendRecommendationCard(
+                        recommendation: recommendation,
+                        onOpenArticle: { trendRecommendationArticle = $0 }
+                    )
+                    .cardEntrance(index: 5)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
                 }
 
                 if shouldShowReminderNudge {
@@ -152,24 +168,11 @@ struct TodayView: View {
                 footerSpacer
             }
             .padding(.horizontal, PetaloSpacing.screenHorizontal)
-            .padding(.vertical, PetaloSpacing.lg)
+            .padding(.top, PetaloSpacing.xs)
+            .padding(.bottom, PetaloSpacing.lg)
         }
-        .scrollIndicators(.hidden)
         .background(pageBackground.ignoresSafeArea())
-        .navigationTitle("Today")
-        .navigationBarTitleDisplayMode(.large)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    showSettings = true
-                } label: {
-                    Image(systemName: "gearshape")
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(PetaloColors.Bloom.inkSoft)
-                }
-                .accessibilityLabel("Settings")
-            }
-        }
+        .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showSettings) {
             SettingsRootView()
         }
@@ -180,6 +183,11 @@ struct TodayView: View {
             PhotoReminderSheet(source: .todayNudge)
                 .presentationDetents([.large])
                 .presentationDragIndicator(.hidden)
+        }
+        .sheet(item: $trendRecommendationArticle) { module in
+            NavigationStack {
+                LearnArticleView(module: module)
+            }
         }
         // Today's NavigationStack owns the article destination so the daily
         // Learn highlight pushes the SAME reader the Learn tab uses (no
@@ -199,7 +207,9 @@ struct TodayView: View {
         }
         #if DEBUG
         .sheet(isPresented: $showDebugTimeTravel) {
-            NavigationStack { DebugTimeTravelView() }
+            if PetaloDebugTools.showsInAppControls {
+                NavigationStack { DebugTimeTravelView() }
+            }
         }
         #endif
         .onAppear {
@@ -226,7 +236,8 @@ struct TodayView: View {
             }
             // -PetaloAutoOpenTimeTravel → present the DebugTimeTravelView
             //   directly so we can verify the time-travel debug tool.
-            if args.contains("-PetaloAutoOpenTimeTravel") {
+            if PetaloDebugTools.showsInAppControls,
+               args.contains("-PetaloAutoOpenTimeTravel") {
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(400))
                     showDebugTimeTravel = true
@@ -508,16 +519,6 @@ struct TodayView: View {
 
     private func handleOpenTimeline() {
         AnalyticsService.shared.track(.todayCardTapped(cardID: "week_photo_open_timeline"))
-        tabNavigator?.openTimeline()
-    }
-
-    /// Tapped from the "View suggestions" CTA below the chart.
-    /// Routes the user to the Timeline tab where
-    /// `TrendRecommendationCard` lives just below the same chart they
-    /// were looking at here.
-    private func handleViewSuggestions() {
-        AnalyticsService.shared.track(.todayCardTapped(cardID: "view_suggestions"))
-        AnalyticsService.shared.track(.viewSuggestionsTapped)
         tabNavigator?.openTimeline()
     }
 

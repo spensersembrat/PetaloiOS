@@ -40,10 +40,19 @@
         <false/>
     </dict>
 
+    <!-- Native launch screen (shown before SwiftUI loads): centered app
+         icon on the cream brand background, so launch reads as Petalo
+         from the very first frame instead of a black screen. Both names
+         reference asset-catalog entries (LaunchLogo image set +
+         LaunchBackground color set). -->
     <key>UILaunchScreen</key>
     <dict>
         <key>UIColorName</key>
-        <string></string>
+        <string>LaunchBackground</string>
+        <key>UIImageName</key>
+        <string>LaunchLogo</string>
+        <key>UIImageRespectsSafeAreaInsets</key>
+        <true/>
     </dict>
 
     <!-- Brand §13.5 / Tech §2.1 — iPhone only, portrait primary -->

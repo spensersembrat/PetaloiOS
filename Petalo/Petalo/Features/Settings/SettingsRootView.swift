@@ -6,8 +6,8 @@
 //
 
 import SwiftUI
+import SwiftData
 import Defaults
-import RevenueCatUI
 
 struct SettingsRootView: View {
 
@@ -17,31 +17,33 @@ struct SettingsRootView: View {
     @Default(.photoReminderEnabled) private var photoReminderEnabled
     @Default(.photoReminderWeekday) private var photoReminderWeekday
     @Default(.photoReminderHour) private var photoReminderHour
+    @ObservedObject private var subscription = SubscriptionService.shared
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
     @State private var showPhotoReminderSheet = false
-    @State private var showCustomerCenter = false
+    @State private var showDeleteFirstConfirm = false
+    @State private var showDeleteFinalConfirm = false
+    @State private var isDeleting = false
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    // RevenueCat Customer Center — one surface for
-                    // manage / cancel / restore / refund-request /
-                    // plan-change flows. RC keeps it in sync with the
-                    // user's real subscription state. Falls back to a
-                    // plain restore + Apple's manage-subscriptions URL
-                    // when RC isn't configured (dev/placeholder).
-                    if SubscriptionService.shared.isConfigured {
-                        Button("Manage subscription") {
-                            showCustomerCenter = true
+                    // Pushes a detail screen that shows the current plan and
+                    // keeps Cancel a couple taps deeper (deliberate, not a
+                    // one-tap slip).
+                    NavigationLink {
+                        SubscriptionDetailView()
+                    } label: {
+                        HStack {
+                            Text(subscription.currentPlanName == nil ? "Manage subscription" : "Petalo Pro")
+                            Spacer()
+                            if let plan = subscription.currentPlanName {
+                                Text(plan)
+                                    .foregroundStyle(PetaloColors.Quiet.labelSecondary)
+                            }
                         }
-                    } else {
-                        Button("Restore purchase") {
-                            Task { _ = try? await SubscriptionService.shared.restore() }
-                        }
-                        Link("Manage subscription",
-                             destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
                     }
                 } header: {
                     Text("Subscription")
@@ -71,14 +73,40 @@ struct SettingsRootView: View {
                     Text("Photos are weekly — we'll nudge you on your chosen day. Notifications are off until you turn this on.")
                 }
 
-                Section("Privacy & data") {
+                Section {
                     Toggle("Sync to your iCloud", isOn: $iCloudSyncEnabled)
                         .onChange(of: iCloudSyncEnabled) { _, newValue in
                             PersistenceController.shared.setICloudSync(enabled: newValue)
                         }
-                    NavigationLink("Privacy commitment") {
-                        privacyCommitment
+
+                    Button {
+                        LegalLinks.open(LegalLinks.privacyPolicy)
+                    } label: {
+                        Text("Privacy Policy")
                     }
+
+                    Button {
+                        LegalLinks.open(LegalLinks.termsOfService)
+                    } label: {
+                        Text("Terms of Service")
+                    }
+
+                    Button(role: .destructive) {
+                        showDeleteFirstConfirm = true
+                    } label: {
+                        HStack {
+                            Text("Delete my data")
+                            if isDeleting {
+                                Spacer()
+                                ProgressView()
+                            }
+                        }
+                    }
+                    .disabled(isDeleting)
+                } header: {
+                    Text("Privacy & data")
+                } footer: {
+                    Text("Delete removes your profile, photos, and logs from this iPhone. It does not cancel your subscription — use Subscription above to manage billing.")
                 }
 
                 Section("Display") {
@@ -98,18 +126,20 @@ struct SettingsRootView: View {
                 }
 
                 #if DEBUG
-                Section {
-                    NavigationLink {
-                        DebugTimeTravelView()
-                    } label: {
-                        Label("Time travel", systemImage: "clock.arrow.2.circlepath")
-                            .foregroundStyle(PetaloColors.Quiet.accent)
+                if PetaloDebugTools.showsInAppControls {
+                    Section {
+                        NavigationLink {
+                            DebugTimeTravelView()
+                        } label: {
+                            Label("Time travel", systemImage: "clock.arrow.2.circlepath")
+                                .foregroundStyle(PetaloColors.Quiet.accent)
+                        }
+                    } header: {
+                        Text("Developer")
+                    } footer: {
+                        Text("Debug builds only — ships nothing.")
+                            .font(.footnote)
                     }
-                } header: {
-                    Text("Developer")
-                } footer: {
-                    Text("Debug builds only — ships nothing.")
-                        .font(.footnote)
                 }
                 #endif
             }
@@ -124,8 +154,35 @@ struct SettingsRootView: View {
                     .presentationDetents([.large])
                     .presentationDragIndicator(.hidden)
             }
-            .sheet(isPresented: $showCustomerCenter) {
-                CustomerCenterView()
+            .alert("Delete my data?", isPresented: $showDeleteFirstConfirm) {
+                Button("Continue", role: .destructive) {
+                    showDeleteFinalConfirm = true
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This permanently removes your profile, photos, and daily logs from this iPhone. Your Petalo subscription is not cancelled.")
+            }
+            .alert("This cannot be undone", isPresented: $showDeleteFinalConfirm) {
+                Button("Delete everything", role: .destructive) {
+                    performDeleteMyData()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("You'll return to the beginning of onboarding. To cancel billing, open Subscription and manage your plan in Apple Settings.")
+            }
+        }
+    }
+
+    private func performDeleteMyData() {
+        isDeleting = true
+        Task { @MainActor in
+            defer { isDeleting = false }
+            do {
+                try UserDataDeletion.wipeAllLocalData(in: modelContext)
+                dismiss()
+                UserDataDeletion.finishAndRestart()
+            } catch {
+                AnalyticsService.shared.capture(error: error)
             }
         }
     }
@@ -135,19 +192,6 @@ struct SettingsRootView: View {
         let calendar = Calendar.current
         let day = calendar.weekdaySymbols[max(0, min(6, photoReminderWeekday - 1))]
         return "On · \(day)s at \(PhotoReminderSheet.formattedHour(photoReminderHour))"
-    }
-
-    /// Brand §15 verbatim — S-SET-02 privacy commitment screen.
-    private var privacyCommitment: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: PetaloSpacing.lg) {
-                Text("Your photos live on your iPhone (and your iCloud, if you've enabled it). We never see them. We never sell your data.")
-                    .font(PetaloTypography.Quiet.body)
-            }
-            .padding(PetaloSpacing.lg)
-        }
-        .navigationTitle("Privacy commitment")
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

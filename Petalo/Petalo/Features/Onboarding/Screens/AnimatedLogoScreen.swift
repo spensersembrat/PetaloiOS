@@ -2,21 +2,20 @@
 //  AnimatedLogoScreen.swift
 //  Petalo — Features / Onboarding (v2, screen 1 of 30)
 //
-//  Replaces the old WelcomeScreen as the first beat. Petal mark + wordmark
-//  enter on a quiet 1.2 s timeline so the user's first impression of the
-//  app is "this is unhurried, this is brand-confident", not "click here
-//  fast". Prayer Lock equivalent: their animated logo splash.
+//  The first screen a new user ever sees. Title + positioning line enter on
+//  a quiet timeline so the opener feels unhurried and brand-confident.
 //
 //  Composition
 //  -----------
 //    [<>]                                ← top nav suppressed (this IS the first screen)
 //
-//         (petal mark scales 0.8 → 1.0)
-//         (wordmark fades in 600 ms after mark)
-//         "for postpartum hair recovery"  ← subhead, fades last
+//         "Welcome to Petalo"             ← headline, fades in first
+//         "#1 postpartum hair loss …"     ← subhead, fades second
 //
 //    [          Begin          ]         ← primary CTA pinned to bottom safe area
-//    [ I already have an account ]       ← secondary, restore route
+//
+//  Restore is no longer surfaced here — it lives on the paywall ("Restore")
+//  and in Settings, which keeps the opener to a single, unambiguous action.
 //
 //  Haptic: `softInhale` fires once on appear (programmatic continuous wash).
 //  This is the only screen in the app that uses that pattern as an opener.
@@ -27,7 +26,6 @@ import SwiftUI
 struct AnimatedLogoScreen: View {
 
     let onBegin: () -> Void
-    let onRestore: () -> Void
     /// DEBUG-only fast-forward straight to the paywall, so we don't have
     /// to walk the full onboarding every launch while testing purchases.
     /// nil in RELEASE (the button is compiled out anyway).
@@ -54,7 +52,7 @@ struct AnimatedLogoScreen: View {
             }
         }
         .task {
-            AnalyticsService.shared.track(.onbAnimatedLogoViewed)
+            AnalyticsService.shared.track(.onbWelcomeViewed)
             HapticEngine.shared.fire(.softInhale)
             await runIntroSequence()
         }
@@ -64,23 +62,28 @@ struct AnimatedLogoScreen: View {
 
     private var hero: some View {
         VStack(spacing: PetaloSpacing.lg) {
-            VStack(spacing: 8) {
-                Text("Petalo")
-                    .font(PetaloTypography.Bloom.hero(48))
+            VStack(spacing: PetaloSpacing.md) {
+                Text("Welcome to Petalo")
+                    .font(PetaloTypography.Bloom.hero(36))
                     .foregroundStyle(BloomMood.rose.ink)
+                    .multilineTextAlignment(.center)
                     .opacity(wordmarkVisible ? 1 : 0)
                     .offset(y: wordmarkVisible ? 0 : 8)
                     .animation(.easeOut(duration: 0.55), value: wordmarkVisible)
 
-                Text("for postpartum hair recovery")
-                    .font(.system(.subheadline, design: .default).weight(.regular))
+                Text("The #1 postpartum hair loss recovery app for moms like you.")
+                    .font(PetaloTypography.Bloom.body(17))
                     .foregroundStyle(BloomMood.rose.inkSoft)
-                    .tracking(0.4)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(4)
+                    .padding(.horizontal, PetaloSpacing.md)
                     .opacity(subheadVisible ? 1 : 0)
+                    .offset(y: subheadVisible ? 0 : 6)
                     .animation(.easeOut(duration: 0.55), value: subheadVisible)
             }
         }
         .frame(maxWidth: .infinity)
+        .padding(.horizontal, PetaloSpacing.screenHorizontal)
     }
 
     // MARK: - CTAs
@@ -95,18 +98,8 @@ struct AnimatedLogoScreen: View {
             }
             .buttonStyle(.petaloPrimary)
 
-            Button {
-                HapticEngine.shared.fire(.petalTapSecondary)
-                onRestore()
-            } label: {
-                Text("I already have an account")
-                    .font(.system(.footnote, design: .default).weight(.semibold))
-            }
-            .buttonStyle(.petaloSecondary)
-            .foregroundStyle(BloomMood.rose.inkSoft)
-
             #if DEBUG
-            if let onDebugSkip {
+            if PetaloDebugTools.showsInAppControls, let onDebugSkip {
                 Button {
                     HapticEngine.shared.fire(.petalTapSecondary)
                     onDebugSkip()
@@ -138,5 +131,5 @@ struct AnimatedLogoScreen: View {
 }
 
 #Preview {
-    AnimatedLogoScreen(onBegin: {}, onRestore: {})
+    AnimatedLogoScreen(onBegin: {})
 }

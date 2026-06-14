@@ -73,7 +73,7 @@ struct SocialProofPrimerScreen: View {
     private var laurelHero: some View {
         VStack(spacing: PetaloSpacing.xs) {
             LaurelStars(starSize: 20)
-            Text("#1 RECOMMENDED FOR POSTPARTUM RECOVERY")
+            Text("#1 RECOMMENDED FOR POSTPARTUM HAIR LOSS RECOVERY")
                 .font(.system(.caption2, design: .default).weight(.semibold))
                 .tracking(1.5)
                 .foregroundStyle(PetaloColors.Bloom.gold)
@@ -89,7 +89,7 @@ struct SocialProofPrimerScreen: View {
                 handle: "@priya.kau",
                 avatarSymbol: "person.fill",
                 avatarTint: PetaloColors.Bloom.peach,
-                body: "I almost stopped tracking at week 4 because I felt like it was getting worse. The curve in this app showed me I was almost at the peak. Two months later it's clearly slowing.",
+                body: "I almost stopped tracking at week 4 because I felt like it was getting worse. The curve showed me I was almost at the peak. Two months later it's clearly slowing.",
                 rating: 5
             ),
             .init(

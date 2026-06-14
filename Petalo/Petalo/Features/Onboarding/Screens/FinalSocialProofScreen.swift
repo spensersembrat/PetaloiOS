@@ -135,6 +135,14 @@ struct FinalSocialProofScreen: View {
                 body: "Cheaper than one therapy session. Quieted the spiral. Worth it.",
                 rating: 5
             ),
+            .init(
+                firstName: "Bea",
+                handle: "@bea.k",
+                avatarSymbol: "person.fill",
+                avatarTint: PetaloColors.Bloom.sage,
+                body: "Having the weeks laid out ahead of me took the panic away. I finally feel like I know what's coming instead of bracing for the worst.",
+                rating: 5
+            ),
         ]
     }
 }

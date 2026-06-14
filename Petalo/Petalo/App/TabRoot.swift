@@ -93,6 +93,11 @@ struct TabRoot: View {
                 .tag(Tab.learn)
         }
         .tint(PetaloColors.Quiet.accent)
+        // Soft tactile confirmation on every tab switch. `petalTapSecondary`
+        // is the lightest brand tap so repeated tab hopping never fatigues.
+        .onChange(of: nav.selectedTab) { _, _ in
+            HapticEngine.shared.fire(.petalTapSecondary)
+        }
         // Make the navigator available to every tab + every nested
         // view. Children read it via `@Environment(TabNavigator.self)`.
         .environment(navigator)

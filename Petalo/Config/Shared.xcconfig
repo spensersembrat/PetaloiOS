@@ -16,11 +16,10 @@ SDKROOT = iphoneos
 SWIFT_VERSION = 5.0
 
 // ---- Bundle ----
-// NOTE: Founder owns final bundle ID per Checklist P1-2. The current value
-// uses the Apple-default identifier so signing works out of the box on the
-// founder's existing Apple Developer team. Update when `app.petalo` is
-// registered.
-PRODUCT_BUNDLE_IDENTIFIER = spensersembrat.Petalo
+// Bundle ID under the SORA LLC Apple Developer account. Must match the
+// App ID registered at developer.apple.com and the app record in App Store
+// Connect.
+PRODUCT_BUNDLE_IDENTIFIER = com.sorallc.petalo
 MARKETING_VERSION = 1.0
 CURRENT_PROJECT_VERSION = 1
 

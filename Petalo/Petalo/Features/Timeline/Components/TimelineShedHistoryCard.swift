@@ -138,41 +138,17 @@ struct TimelineShedHistoryCard: View {
     @ViewBuilder
     private var unlockedFooter: some View {
         HStack {
-            Text(footerScaleCaption)
-                .font(.system(.caption, design: .default))
-                .foregroundStyle(PetaloColors.Quiet.labelSecondary)
-            Spacer()
-            // Tiny anchors so the user can mentally place themselves on the
-            // x-axis without us shouting numbers.
-            Text(leftAnchorLabel)
+            // Left anchor marks the oldest point on the chart — the
+            // beginning of the user's logging history.
+            Text("Start")
                 .font(.system(.caption2, design: .default).weight(.medium))
                 .foregroundStyle(PetaloColors.Quiet.labelSecondary)
-            Spacer().frame(width: 80)
+            Spacer()
+            // "now" anchors the right edge — the most recent data.
             Text("now")
                 .font(.system(.caption2, design: .default).weight(.medium))
                 .foregroundStyle(PetaloColors.Quiet.labelSecondary)
         }
-    }
-
-    /// "Daily picks" while we're showing per-day points; switches to
-    /// "Weekly averages" once we have enough data for the smoothed view.
-    private var footerScaleCaption: String {
-        isDailyMode
-            ? "Daily picks · no numerics by design"
-            : "Weekly averages · no numerics by design"
-    }
-
-    /// Left x-axis anchor — "7d ago" while sparse, "12w ago" once we're
-    /// running on weekly buckets.
-    private var leftAnchorLabel: String {
-        if isDailyMode {
-            // Match the visible lookback, not the literal weeksBack —
-            // a user with 7 days of data sees "7d ago" instead of
-            // "84d ago" which would be misleading.
-            let days = max(1, dailyXDomainSpan)
-            return "\(days)d ago"
-        }
-        return "\(weeksBack)w ago"
     }
 
     /// "3 of 7 days · keep going" — concrete next-step framing so the
@@ -417,16 +393,6 @@ struct TimelineShedHistoryCard: View {
     /// trendline instead of a single weekly-averaged dot.
     private var isDailyMode: Bool {
         loggedDayCount < dailyToWeeklySwitchDays
-    }
-
-    /// Visible lookback span in days, used by the daily-mode footer
-    /// caption. We anchor it to "oldest logged day → today" so the
-    /// label tracks what the user actually sees on the chart, not
-    /// the maximum theoretical window.
-    private var dailyXDomainSpan: Int {
-        guard let oldest = dailySamples.first?.xOffset,
-              let newest = dailySamples.last?.xOffset else { return 0 }
-        return Int(newest - oldest)
     }
 
     /// Active sample set — daily points when sparse, weekly averages

@@ -6,7 +6,6 @@
 //  into Prayer-Lock-style theater:
 //
 //      ┌─────────────────────────────────────┐
-//      │   ★ #1 POSTPARTUM RECOVERY TRACKER  │ ← top badge
 //      │                                     │
 //      │     ◯ rotating bloom hero           │
 //      │                                     │
@@ -71,7 +70,6 @@ struct BuildingPlanScreen: View {
             progress: nil,
             content: {
                 VStack(spacing: PetaloSpacing.lg) {
-                    topBadge
                     rotatingGradientHero
                         .padding(.vertical, PetaloSpacing.sm)
                     headline
@@ -88,28 +86,6 @@ struct BuildingPlanScreen: View {
             }
         )
         .task { await runDwell() }
-    }
-
-    // MARK: - Top badge — "#1 …"
-
-    private var topBadge: some View {
-        HStack(spacing: 6) {
-            Image(systemName: "star.fill")
-                .font(.system(size: 10, weight: .bold))
-                .foregroundStyle(PetaloColors.Bloom.gold)
-            Text("#1 POSTPARTUM RECOVERY TRACKER")
-                .font(.system(.caption2, design: .default).weight(.bold))
-                .tracking(1.6)
-                .foregroundStyle(PetaloColors.Bloom.gold)
-        }
-        .padding(.horizontal, PetaloSpacing.md)
-        .padding(.vertical, 6)
-        .background(
-            Capsule().fill(PetaloColors.Bloom.gold.opacity(0.08))
-        )
-        .overlay(
-            Capsule().stroke(PetaloColors.Bloom.gold.opacity(0.35), lineWidth: 1)
-        )
     }
 
     // MARK: - Rotating gradient hero

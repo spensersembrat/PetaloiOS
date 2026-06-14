@@ -137,9 +137,9 @@ struct OnboardingFlow: View {
         case .animatedLogo:
             AnimatedLogoScreen(
                 onBegin: { advance(to: .preEmpathy) },
-                onRestore: { /* F-RESTORE handled later */ },
                 onDebugSkip: {
                     #if DEBUG
+                    guard PetaloDebugTools.showsInAppControls else { return }
                     // Fast-forward to the paywall: persist a minimal
                     // profile (so the main app has data) and finish
                     // onboarding, which routes AppRouter → primaryPaywall.

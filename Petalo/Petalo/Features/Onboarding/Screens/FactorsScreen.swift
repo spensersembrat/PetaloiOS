@@ -2,8 +2,9 @@
 //  FactorsScreen.swift
 //  Petalo — Features / Onboarding (S-OB-04)
 //
-//  Multi-select pill cards (QUITTR pattern). Sage Bloom mood — calmer than
-//  the rose hero screens, signals "now we're listening". None required.
+//  Multi-select pill cards (QUITTR pattern). Dusty-rose Bloom mood — keeps
+//  the quiz family on the warm pink palette, signals "now we're listening".
+//  None required.
 //
 
 import SwiftUI
@@ -17,25 +18,25 @@ struct FactorsScreen: View {
 
     var body: some View {
         OnboardingScaffold(
-            mood: .sage,
+            mood: .dustyRose,
             onBack: onBack,
             progress: progress,
             content: {
                 VStack(alignment: .leading, spacing: PetaloSpacing.md) {
                     Text("Anything else going on?")
                         .font(PetaloTypography.Bloom.title(28))
-                        .foregroundStyle(BloomMood.sage.ink)
+                        .foregroundStyle(BloomMood.dustyRose.ink)
                         .padding(.top, PetaloSpacing.lg)
 
                     EmphasizedBody("We'll use this to **fine-tune your timeline**. Skip anything you'd rather not say.")
                         .font(PetaloTypography.Bloom.body(15))
-                        .foregroundStyle(BloomMood.sage.inkSoft)
+                        .foregroundStyle(BloomMood.dustyRose.inkSoft)
                         .padding(.bottom, PetaloSpacing.sm)
 
                     PillMultiSelect(
                         items: Factor.allCases,
                         selection: $factors,
-                        mood: .sage
+                        mood: .dustyRose
                     )
                 }
             },

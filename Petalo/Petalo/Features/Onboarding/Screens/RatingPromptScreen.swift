@@ -45,7 +45,7 @@ struct RatingPromptScreen: View {
                     LaurelStars(starSize: 22)
                         .padding(.vertical, PetaloSpacing.sm)
 
-                    Text("This app was designed for **moms like you.**")
+                    Text("Built **for moms like you.**")
                         .font(.system(.body, design: .default))
                         .foregroundStyle(BloomMood.midnightWarm.inkSoft)
                         .multilineTextAlignment(.center)

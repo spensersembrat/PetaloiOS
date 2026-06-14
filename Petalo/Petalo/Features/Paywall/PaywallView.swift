@@ -68,6 +68,9 @@ struct PaywallView: View {
                         hero
                         benefits
                         planStack
+                        if selectedPlan == .yearly && hasTrial(.yearly) {
+                            noPaymentDueToday
+                        }
                         if let purchaseError {
                             Text(purchaseError)
                                 .font(PetaloTypography.Quiet.footnote)
@@ -110,21 +113,22 @@ struct PaywallView: View {
     private var closeBar: some View {
         HStack {
             #if DEBUG
-            // Skip the paywall in dev without a real purchase round-trip.
-            // Stripped from RELEASE.
-            Button {
-                AnalyticsService.shared.track(.trialStarted(planID: "debug.skip"))
-                onTrialStarted()
-            } label: {
-                Text("Skip (DEBUG)")
-                    .font(PetaloTypography.Quiet.footnote.weight(.semibold))
-                    .foregroundStyle(mood.inkSoft)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(Capsule().fill(PetaloColors.Bloom.cream.opacity(0.6)))
-                    .overlay(Capsule().stroke(mood.inkSoft.opacity(0.3), lineWidth: 0.5))
+            if PetaloDebugTools.showsInAppControls {
+                // Skip the paywall in dev without a real purchase round-trip.
+                Button {
+                    AnalyticsService.shared.track(.trialStarted(planID: "debug.skip"))
+                    onTrialStarted()
+                } label: {
+                    Text("Skip (DEBUG)")
+                        .font(PetaloTypography.Quiet.footnote.weight(.semibold))
+                        .foregroundStyle(mood.inkSoft)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(Capsule().fill(PetaloColors.Bloom.cream.opacity(0.6)))
+                        .overlay(Capsule().stroke(mood.inkSoft.opacity(0.3), lineWidth: 0.5))
+                }
+                .padding(.leading, PetaloSpacing.sm)
             }
-            .padding(.leading, PetaloSpacing.sm)
             #endif
             Spacer()
             Button {
@@ -241,9 +245,7 @@ struct PaywallView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
-                Text(priceText(plan))
-                    .font(PetaloTypography.Bloom.body(16).weight(.semibold))
-                    .foregroundStyle(mood.ink)
+                priceColumn(plan)
             }
             .padding(PetaloSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -262,22 +264,69 @@ struct PaywallView: View {
         .buttonStyle(.plain)
     }
 
+    /// Right-side price. For yearly we lead with the per-month figure and
+    /// label it "billed annually" right underneath, so it's unmistakable
+    /// that the headline number is what she pays *per month* (charged once
+    /// a year) — not a monthly subscription.
+    @ViewBuilder
+    private func priceColumn(_ plan: Plan) -> some View {
+        switch plan {
+        case .monthly:
+            HStack(alignment: .firstTextBaseline, spacing: 1) {
+                Text(priceText(.monthly))
+                    .font(PetaloTypography.Bloom.body(16).weight(.semibold))
+                    .foregroundStyle(mood.ink)
+                Text("/mo")
+                    .font(PetaloTypography.Bloom.body(12).weight(.semibold))
+                    .foregroundStyle(mood.inkSoft)
+            }
+        case .yearly:
+            VStack(alignment: .trailing, spacing: 1) {
+                HStack(alignment: .firstTextBaseline, spacing: 1) {
+                    Text(yearlyPricePerMonthText)
+                        .font(PetaloTypography.Bloom.body(17).weight(.bold))
+                        .foregroundStyle(mood.ink)
+                    Text("/mo")
+                        .font(PetaloTypography.Bloom.body(12).weight(.semibold))
+                        .foregroundStyle(mood.inkSoft)
+                }
+                Text("billed annually")
+                    .font(.system(size: 10, weight: .semibold))
+                    .tracking(0.3)
+                    .foregroundStyle(mood.inkSoft)
+            }
+        }
+    }
+
+    // MARK: - "No payment due today"
+    //
+    // Sits directly beneath the plan cards (only when the trial-bearing
+    // yearly plan is selected) instead of up by the CTA — it reads as a
+    // reassurance attached to the choice she just made. Larger + bolder
+    // than the old inline version so it carries real conversion weight.
+    private var noPaymentDueToday: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 19, weight: .bold))
+                .foregroundStyle(.white)
+            Text("No payment due today")
+                .font(PetaloTypography.Bloom.body(18).weight(.bold))
+                .foregroundStyle(mood.ink)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, PetaloSpacing.sm)
+        .background(
+            Capsule()
+                .fill(PetaloColors.Bloom.cream.opacity(0.55))
+                .overlay(Capsule().stroke(PetaloColors.Bloom.peach.opacity(0.6), lineWidth: 1))
+        )
+        .transition(.opacity)
+    }
+
     // MARK: - CTA well (pinned)
 
     private var ctaWell: some View {
         VStack(spacing: PetaloSpacing.xs) {
-            if hasTrial(selectedPlan) {
-                HStack(spacing: 6) {
-                    Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(.white)
-                    Text("No payment due today")
-                        .font(PetaloTypography.Bloom.body(14).weight(.semibold))
-                        .foregroundStyle(mood.ink)
-                }
-                .transition(.opacity)
-            }
-
             Button {
                 Task { await purchaseSelected() }
             } label: {
@@ -356,23 +405,28 @@ struct PaywallView: View {
         case .monthly:
             return "Flexible, cancel any time"
         case .yearly:
-            let perMo = "\(yearlyPricePerMonthText)/mo"
+            // Per-month price now lives prominently in the price column,
+            // so the subtitle carries the annual total + trial terms.
             return hasTrial(.yearly)
-                ? "3-day free trial, then \(perMo) billed yearly"
-                : "Just \(perMo), billed yearly"
+                ? "3-day free trial, then \(priceText(.yearly))/yr"
+                : "\(priceText(.yearly)) per year"
         }
     }
 
-    /// The annual price broken down per month (e.g. "$6.67"), formatted in
-    /// the store's locale/currency. Falls back to $79.99 ÷ 12 when the
-    /// offering hasn't loaded yet.
+    /// The annual price broken down per month (e.g. "$6.65"), formatted in
+    /// the store's locale/currency. Falls back to a fixed per-month string
+    /// when the offering hasn't loaded yet (e.g. test key / no products).
+    ///
+    /// Note: when the real offering loads this reflects the App Store
+    /// annual price ÷ 12. To land exactly on $6.65 in production, price the
+    /// annual product at $79.80 (otherwise $79.99 rounds to ~$6.66).
     private var yearlyPricePerMonthText: String {
         if let product = package(.yearly)?.storeProduct,
            let perMonth = product.pricePerMonth,
            let formatted = product.priceFormatter?.string(from: perMonth) {
             return formatted
         }
-        return "$6.67"
+        return "$6.65"
     }
 
     /// Localized price from RevenueCat, with a baseline fallback that

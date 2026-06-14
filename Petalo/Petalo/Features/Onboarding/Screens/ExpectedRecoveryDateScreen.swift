@@ -35,16 +35,13 @@ struct ExpectedRecoveryDateScreen: View {
         return RecoveryCurveCalculator.curve(for: profile)
     }
 
-    private var recoveryDate: Date? {
-        curve.expectedRecoveryDate(
-            from: .now,
-            weeksPostpartumAtSignup: store.weeksPostpartum
-        )
-    }
-
-    private var formattedDate: String {
-        guard let date = recoveryDate else { return "Already there" }
-        return date.formatted(.dateTime.month(.abbreviated).day().year())
+    /// We deliberately show a *week*, not a calendar day. A specific date
+    /// ("Jul 13, 2026") implies a day-level precision the model doesn't
+    /// have and reads as a promise; an absolute postpartum week ("Week 33")
+    /// is the honest, encouraging milestone the curve actually projects.
+    private var recoveryWeekText: String {
+        guard store.weeksPostpartum < curve.regrowthWeek else { return "Already there" }
+        return "Week \(curve.regrowthWeek)"
     }
 
     private var planTitle: String {
@@ -81,12 +78,12 @@ struct ExpectedRecoveryDateScreen: View {
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, PetaloSpacing.sm)
 
-                    Text("Your hair will return to normal by:")
+                    Text("Your hair should be back to normal around:")
                         .font(.system(.subheadline, design: .default).weight(.medium))
                         .foregroundStyle(BloomMood.midnightWarm.inkSoft)
                         .padding(.top, PetaloSpacing.sm)
 
-                    datePill
+                    weekPill
 
                     Divider()
                         .background(Color.white.opacity(0.15))
@@ -125,10 +122,10 @@ struct ExpectedRecoveryDateScreen: View {
         }
     }
 
-    // MARK: - Date pill
+    // MARK: - Week pill
 
-    private var datePill: some View {
-        Text(formattedDate)
+    private var weekPill: some View {
+        Text(recoveryWeekText)
             .font(.system(.title2, design: .default).weight(.semibold))
             .foregroundStyle(PetaloColors.Bloom.ink)
             .padding(.horizontal, 32)

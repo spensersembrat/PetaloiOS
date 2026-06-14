@@ -16,13 +16,9 @@
 //  • In DEBUG, the Sentry breadcrumb on `open(_:)` makes it obvious
 //    in the device log when a legal link is tapped — useful when QA
 //    tests the paywall and wants to verify the right URL fires.
-//  • If the founder hasn't published a privacy/terms page yet, swap
-//    the placeholder hosts below for the real ones BEFORE submitting
-//    for App Store Review. The current values resolve to the brand
-//    site's `/legal/*` paths and will return 404 until those pages
-//    exist; that's intentional — a working URL with a 404 is still
-//    a "functional link" per Apple's wording, but real content is
-//    required to avoid review pushback.
+//  • Privacy + Terms are published on the brand site
+//    (soracreatives.com/petalo/*.html) and link out from the paywall
+//    footer + Settings. Update the hosts below if the legal pages move.
 //
 
 import Foundation
@@ -32,7 +28,7 @@ enum LegalLinks {
 
     /// Privacy Policy — Apple App Store Review §3.1.2(a) requirement.
     static let privacyPolicy: URL = {
-        URL(string: "https://petalo.app/legal/privacy")!
+        URL(string: "https://soracreatives.com/petalo/privacy.html")!
     }()
 
     /// Terms of Service / EULA — Apple App Store Review §3.1.2(a)
@@ -41,7 +37,7 @@ enum LegalLinks {
     /// https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
     /// is also acceptable; updating the URL here is a one-line change.
     static let termsOfService: URL = {
-        URL(string: "https://petalo.app/legal/terms")!
+        URL(string: "https://soracreatives.com/petalo/terms.html")!
     }()
 
     /// Marketing / support landing page. Linked from paywall footer

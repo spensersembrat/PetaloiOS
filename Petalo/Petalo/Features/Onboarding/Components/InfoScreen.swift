@@ -199,7 +199,7 @@ struct PetalArrangement: View {
 
 #Preview("Info") {
     InfoScreen(
-        mood: .sage,
+        mood: .midnightWarm,
         title: "Shedding peaks, then stops.",
         body: "Most postpartum hair loss peaks between **months 3 and 6**, then steadily slows. Regrowth is almost always **complete by month 12**.",
         primaryTitle: "Show me my timeline",

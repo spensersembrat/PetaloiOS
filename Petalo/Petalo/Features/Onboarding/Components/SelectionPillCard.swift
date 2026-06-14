@@ -83,12 +83,16 @@ struct SelectionPillCard: View {
             .background(
                 Capsule(style: .continuous)
                     .fill(background)
+                    // Lift the pill off the gradient so each option reads as
+                    // a distinct, tappable card (stronger on the selected one).
+                    .shadow(color: Color.black.opacity(isSelected ? 0.14 : 0.07),
+                            radius: isSelected ? 10 : 6,
+                            x: 0, y: isSelected ? 4 : 2)
             )
             .overlay(
                 Capsule(style: .continuous)
-                    .stroke(strokeColor, lineWidth: isSelected ? 0 : 1)
+                    .stroke(strokeColor, lineWidth: isSelected ? 0 : 1.5)
             )
-            .scaleEffect(isSelected ? 1.0 : 1.0)
             .animation(.easeOut(duration: 0.18), value: isSelected)
         }
         .buttonStyle(.plain)
@@ -133,14 +137,22 @@ struct SelectionPillCard: View {
     }
 
     private var background: Color {
-        isSelected ? resolvedAccent.opacity(mood.prefersLightParticles ? 0.55 : 0.75) : mood.pillIdle
+        // Selected fill is pushed more saturated so picked vs. unpicked is
+        // unmistakable. Light-particle (dark) moods keep a slightly lower
+        // opacity because their accent is the bright peach.
+        isSelected ? resolvedAccent.opacity(mood.prefersLightParticles ? 0.62 : 0.92) : mood.pillIdle
     }
 
     private var strokeColor: Color { mood.pillStroke }
 
     private var textColor: Color {
         if isSelected { return Color.white }
-        return mood.ink
+        // Idle pills sit on a light cream/white wash on every mood EXCEPT
+        // midnightWarm (a faint white-on-dark fill that stays dark). So dark
+        // ink reads best everywhere else — including dustyRose, whose `ink`
+        // token is cream for titles-on-gradient but washes out on the pale
+        // pill surface (the "hard to read white text" bug).
+        return mood == .midnightWarm ? PetaloColors.Bloom.cream : PetaloColors.Bloom.ink
     }
 }
 

@@ -88,24 +88,27 @@ public enum BloomMood: String, CaseIterable, Sendable {
         }
     }
 
-    /// "Off"/idle pill background — softer wash of the screen.
+    /// "Off"/idle pill background. Bumped (Jun 2026) so unselected options
+    /// read as solid, tappable cards against the gradient instead of a
+    /// faint wash — paired with a stronger stroke + lift shadow on the pill.
     public var pillIdle: Color {
         switch self {
-        case .midnightWarm:    return Color.white.opacity(0.06)
-        case .dustyRose:       return Color.white.opacity(0.18)
-        case .sage:            return PetaloColors.Bloom.cream.opacity(0.55)
-        case .peach:           return Color.white.opacity(0.55)
-        case .rose:            return Color.white.opacity(0.55)
-        case .cream:           return PetaloColors.Bloom.sageMist.opacity(0.45)
+        case .midnightWarm:    return Color.white.opacity(0.12)
+        case .dustyRose:       return Color.white.opacity(0.34)
+        case .sage:            return PetaloColors.Bloom.cream.opacity(0.75)
+        case .peach:           return PetaloColors.Bloom.cream.opacity(0.92)
+        case .rose:            return PetaloColors.Bloom.cream.opacity(0.92)
+        case .cream:           return Color.white.opacity(0.95)
         }
     }
 
-    /// 1px stroke applied to idle pills (Brand §7.3 — soft outlines).
+    /// Stroke applied to idle pills (Brand §7.3 — soft outlines), darkened
+    /// for clearer definition on every background.
     public var pillStroke: Color {
         switch self {
-        case .midnightWarm:    return Color.white.opacity(0.10)
-        case .dustyRose:       return Color.white.opacity(0.25)
-        default:               return PetaloColors.Bloom.inkSoft.opacity(0.15)
+        case .midnightWarm:    return Color.white.opacity(0.20)
+        case .dustyRose:       return Color.white.opacity(0.34)
+        default:               return PetaloColors.Bloom.inkSoft.opacity(0.24)
         }
     }
 

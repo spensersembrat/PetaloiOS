@@ -11,9 +11,10 @@
 //  vs. `.none` cloudKitDatabase, and the App Router shows a one-screen
 //  "we're moving your data" notice (Tech §3.2).
 //
-//  CloudKit container identifier comes from Tech §3.2: `iCloud.app.petalo`.
-//  Founder must register this in Apple Developer + App Store Connect (P1-2).
-//  Until then, iCloud sync will fail silently in DEBUG (which is fine).
+//  CloudKit container identifier: `iCloud.com.sorallc.petalo` (matches the
+//  com.sorallc.petalo bundle ID under the SORA LLC team). Xcode auto-registers
+//  it under the team via automatic signing the first time the iCloud
+//  capability is built. Until registered, iCloud sync fails silently (fine).
 //
 
 import Foundation
@@ -27,7 +28,7 @@ public final class PersistenceController {
     /// The CloudKit container ID Tech §3.2 declares. Founder owns registration
     /// (Checklist P1-2) — until that's done, .private storage will return errors
     /// the moment we try to write, hence the opt-in gate.
-    public static let cloudContainerID = "iCloud.app.petalo"
+    public static let cloudContainerID = "iCloud.com.sorallc.petalo"
 
     public private(set) var container: ModelContainer
 

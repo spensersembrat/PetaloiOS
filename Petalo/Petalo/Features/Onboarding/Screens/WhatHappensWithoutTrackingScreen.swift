@@ -23,7 +23,8 @@ struct WhatHappensWithoutTrackingScreen: View {
     var body: some View {
         OnboardingScaffold(
             mood: .midnightWarm,
-            onBack: onBack,
+            layout: .centered,
+            showBack: false,
             progress: nil,
             content: {
                 VStack(spacing: PetaloSpacing.lg) {

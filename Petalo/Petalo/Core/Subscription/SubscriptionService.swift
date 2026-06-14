@@ -203,6 +203,39 @@ public final class SubscriptionService: ObservableObject {
         return hasActiveEntitlement
     }
 
+    // MARK: - Plan info (Settings → Subscription)
+
+    /// Friendly name for the plan the user is currently on — "Monthly",
+    /// "Annual", or "Lifetime" — derived from the active entitlement's
+    /// product identifier. `nil` when there's no active subscription.
+    public var currentPlanName: String? {
+        guard let entitlement = customerInfo?.entitlements.active[Self.entitlementID] else {
+            return nil
+        }
+        let id = entitlement.productIdentifier.lowercased()
+        if id.contains("life") { return "Lifetime" }
+        if id.contains("year") || id.contains("annual") { return "Annual" }
+        if id.contains("month") { return "Monthly" }
+        return "Petalo Pro"
+    }
+
+    /// Short renewal/expiry line, e.g. "Renews Jul 13, 2026" or
+    /// "Expires Jul 13, 2026" (when the user has already cancelled).
+    /// `nil` when there's no active subscription or no expiry date.
+    public var renewalDetail: String? {
+        guard let entitlement = customerInfo?.entitlements.active[Self.entitlementID] else {
+            return nil
+        }
+        if entitlement.productIdentifier.lowercased().contains("life") {
+            return "Lifetime access — never expires"
+        }
+        guard let date = entitlement.expirationDate else { return nil }
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        let dateString = formatter.string(from: date)
+        return entitlement.willRenew ? "Renews \(dateString)" : "Expires \(dateString)"
+    }
+
     // MARK: - Internal
 
     fileprivate func apply(_ info: CustomerInfo) {

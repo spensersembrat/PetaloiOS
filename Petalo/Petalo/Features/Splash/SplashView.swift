@@ -10,21 +10,21 @@
 import SwiftUI
 
 struct SplashView: View {
-    @State private var markOpacity: Double = 0
-
     var body: some View {
         ZStack {
             PetaloColors.Bloom.cream.ignoresSafeArea()
 
-            PetalMark(size: 120, rotation: .degrees(6))
-                .opacity(markOpacity)
+            // Same app icon + cream background as the native launch screen
+            // (UILaunchScreen → LaunchLogo / LaunchBackground), shown at the
+            // same size and full opacity so the hand-off from the OS launch
+            // screen to this SwiftUI splash is seamless — the user sees one
+            // continuous icon, not two.
+            Image("LaunchLogo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 200, height: 200)
                 .accessibilityElement()
                 .accessibilityLabel("Petalo")
-        }
-        .onAppear {
-            withAnimation(.easeOut(duration: PetaloMotion.entranceDuration)) {
-                markOpacity = 1
-            }
         }
     }
 }
