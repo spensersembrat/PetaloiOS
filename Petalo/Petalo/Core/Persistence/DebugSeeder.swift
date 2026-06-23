@@ -28,6 +28,38 @@ enum DebugSeeder {
         seedPhotos(in: context, profile: profile)
     }
 
+    /// Screenshot mode entrypoint — independent of `-PetaloSkipToTabs`.
+    /// When real `tl-*` photos are bundled under `ScreenshotPhotos/`, (re)seed
+    /// the timeline from them on every DEBUG launch so App Store screenshots
+    /// are reproducible even for an entitled user who lands straight on Today
+    /// (the launch arg is dropped when the app is relaunched by tapping its
+    /// icon). No-op when no bundled photos are present, so ordinary debug runs
+    /// are untouched.
+    static func seedScreenshotPhotosIfPresent(in context: ModelContext) {
+        guard !ScreenshotPhotoLoader.bundledPhotos().isEmpty else {
+            print("🌱 [DebugSeeder] screenshot seed skipped — no bundled tl- photos")
+            return
+        }
+        let profile: UserProfile
+        if let existing = try? context.fetch(FetchDescriptor<UserProfile>()).first {
+            profile = existing
+        } else {
+            let signup = Calendar.current.date(byAdding: .weekOfYear, value: -10, to: AppClock.now) ?? AppClock.now
+            profile = UserProfile(
+                firstName: "Spenser",
+                signupDate: signup,
+                weeksPostpartumAtSignup: 6,
+                factors: [],
+                hairTexture: .wavy,
+                hairDensity: .medium,
+                baselineShedScore: 3
+            )
+            context.insert(profile)
+            try? context.save()
+        }
+        seedPhotos(in: context, profile: profile)
+    }
+
     // MARK: - Shed logs
 
     private static func seedShedLogs(in context: ModelContext, profile: UserProfile) {
@@ -72,50 +104,42 @@ enum DebugSeeder {
     // MARK: - Photos
 
     private static func seedPhotos(in context: ModelContext, profile: UserProfile) {
-        let existing = try? context.fetch(FetchDescriptor<PhotoAsset>())
-        guard (existing?.isEmpty ?? true) else { return }
-
-        // We have ~10 weeks since signup (per AppRouter debug profile).
-        // Seed weeks 1...10 front-angle, plus a couple of hairline samples
-        // to exercise the angle picker. Anchor on AppClock.now so seeded
-        // captureDates end at virtual today.
         let now = AppClock.now
         let calendar = Calendar.current
-        let currentWeek = profile.weeksPostpartumAtSignup +
-            max(0, (calendar.dateComponents([.day], from: profile.signupDate, to: now).day ?? 0) / 7)
 
-        let frontWeeks = Array(stride(from: max(1, currentWeek - 8), through: currentWeek, by: 1))
-        for week in frontWeeks {
-            let weeksAgo = currentWeek - week
-            guard let captureDate = calendar.date(byAdding: .day, value: -weeksAgo * 7, to: now) else { continue }
-            let data = PlaceholderPhotoFactory.jpeg(week: week, angle: .front)
-            context.insert(PhotoAsset(
-                week: week,
-                angle: .front,
-                captureDate: captureDate,
-                imageData: data
-            ))
+        // Seed ONLY from real, founder-supplied photos bundled under
+        // `ScreenshotPhotos/` (used to stage App Store screenshots). When the
+        // newest set is present we (re)seed from it on every debug launch,
+        // clearing any previously-seeded photos first so swapping the images
+        // and re-running refreshes the timeline without deleting the app.
+        //
+        // When NO real photos are bundled this is a deliberate no-op — we no
+        // longer generate the synthetic "PETALO PLACEHOLDER" set, so a debug
+        // build never shows stand-in photos in the timeline grid. (The
+        // production `ExampleTimelineCard` still uses `PlaceholderPhotoFactory`
+        // for its on-demand, never-persisted preview — that's unaffected.)
+        let bundled = ScreenshotPhotoLoader.bundledPhotos()
+        guard !bundled.isEmpty else { return }
+
+        if let existing = try? context.fetch(FetchDescriptor<PhotoAsset>()) {
+            for photo in existing { context.delete(photo) }
         }
-
-        // Two hairline samples (weeks currentWeek-4 and currentWeek-2).
-        for offset in [4, 2] where currentWeek - offset >= 1 {
-            let week = currentWeek - offset
-            guard let captureDate = calendar.date(byAdding: .day, value: -offset * 7, to: now) else { continue }
-            let data = PlaceholderPhotoFactory.jpeg(week: week, angle: .hairline)
-            context.insert(PhotoAsset(
-                week: week,
-                angle: .hairline,
-                captureDate: captureDate,
-                imageData: data
-            ))
+        for (angle, photos) in Dictionary(grouping: bundled, by: \.angle) {
+            let sorted = photos.sorted { $0.week < $1.week }
+            let latestWeek = sorted.last?.week ?? 1
+            for photo in sorted {
+                let weeksAgo = max(0, latestWeek - photo.week)
+                let captureDate = calendar.date(byAdding: .day, value: -weeksAgo * 7, to: now) ?? now
+                context.insert(PhotoAsset(
+                    week: photo.week,
+                    angle: angle,
+                    captureDate: captureDate,
+                    imageData: photo.data
+                ))
+            }
         }
-
         try? context.save()
     }
-
-    // The synthetic JPEG generator lives in `PlaceholderPhotoFactory`
-    // (Core/Common) so both DebugSeeder (debug only) and the production
-    // `ExampleTimelineCard` can share a single renderer + wordmark.
 }
 
 // MARK: - Seeded RNG for stable previews

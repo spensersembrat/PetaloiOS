@@ -27,10 +27,11 @@ struct PhotoGridCell: View {
     var isLatest: Bool = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 10) {
             thumb
             caption
         }
+        .padding(.bottom, 2)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Week \(photo.week), \(photo.angle.label), captured \(captionDate)")
     }
@@ -86,9 +87,9 @@ struct PhotoGridCell: View {
     // MARK: - Caption
 
     private var caption: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 5) {
             Text("WK \(photo.week)")
-                .font(.system(size: 11, weight: .semibold, design: .default))
+                .font(.system(size: 12, weight: .semibold, design: .default))
                 .tracking(0.6)
                 .foregroundStyle(isLatest ? PetaloColors.Quiet.sage : PetaloColors.Bloom.inkSoft)
             if isLatest {
@@ -96,8 +97,9 @@ struct PhotoGridCell: View {
                     .font(.system(.caption2, design: .default))
                     .foregroundStyle(PetaloColors.Quiet.sage.opacity(0.85))
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
+        .padding(.horizontal, 4)
     }
 
     private var captionDate: String {

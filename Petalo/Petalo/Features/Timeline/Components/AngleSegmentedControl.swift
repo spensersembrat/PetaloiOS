@@ -5,11 +5,13 @@
 //  Custom angle filter — replaces UIKit's segmented control. Renders as a row
 //  of pill chips with the selected one wearing the warm accent fill.
 //
-//      [ Front ] [ Hairline ] [ Part ] [ Crown ]
+//      [ Front ] [ Hairline ]
 //
-//  Spec: Flows §11 S-TL-01 — "segmented control under the grid lets her swap
-//  to Hairline / Part / Crown." We keep all 4 angles always visible; angles
-//  with zero photos are still selectable so she can see the empty state.
+//  Spec: Flows §11 S-TL-01. We surface only the two angles that matter for
+//  the postpartum recovery story — Front and Hairline. `PhotoAngle` still
+//  carries `.part` / `.crown` for the data model, but they're intentionally
+//  not offered in the picker. Any angle with zero photos is still selectable
+//  so she can see the empty state.
 //
 
 import SwiftUI
@@ -20,10 +22,15 @@ struct AngleSegmentedControl: View {
     /// Per-angle photo counts so we can dim angles that have no captures.
     let counts: [PhotoAngle: Int]
 
+    /// Angles offered in the Timeline picker. Deliberately a curated subset
+    /// of `PhotoAngle.allCases` — `.part` / `.crown` remain in the model but
+    /// are hidden from the UI.
+    static let displayedAngles: [PhotoAngle] = [.front, .hairline]
+
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: PetaloSpacing.xs) {
-                ForEach(PhotoAngle.allCases) { angle in
+                ForEach(Self.displayedAngles) { angle in
                     chip(for: angle)
                 }
             }
@@ -107,7 +114,7 @@ struct AngleSegmentedControl: View {
                 VStack(spacing: 24) {
                     AngleSegmentedControl(
                         selection: $selection,
-                        counts: [.front: 9, .hairline: 2, .part: 0, .crown: 0]
+                        counts: [.front: 9, .hairline: 2]
                     )
                     Text("Selected: \(selection.label)")
                         .font(.subheadline)

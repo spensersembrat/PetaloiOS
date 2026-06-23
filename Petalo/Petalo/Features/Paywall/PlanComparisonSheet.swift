@@ -7,10 +7,17 @@
 //
 
 import SwiftUI
+import RevenueCat
 
 struct PlanComparisonSheet: View {
 
     @State private var selected: Plan = .annual
+
+    /// Live RevenueCat offering so prices always match `PaywallView`.
+    /// Nil while loading or when the SDK is unconfigured; rows fall back
+    /// to the same baseline prices `PaywallView` uses.
+    @State private var offering: Offering?
+
     let onSelected: (Plan) -> Void
 
     enum Plan: String, CaseIterable, Identifiable {
@@ -26,18 +33,29 @@ struct PlanComparisonSheet: View {
             }
         }
 
-        var price: String {
-            switch self {
-            case .annual:  return "$79 / year"
-            case .monthly: return "$14.99 / month"
-            }
-        }
-
         var sublabel: String {
             switch self {
             case .annual:  return "Best value — covers your full recovery"
             case .monthly: return "Flexibility, month-to-month"
             }
+        }
+    }
+
+    /// RevenueCat package backing each plan, when the offering has loaded.
+    private func package(_ plan: Plan) -> Package? {
+        switch plan {
+        case .annual:  return offering?.annual
+        case .monthly: return offering?.monthly
+        }
+    }
+
+    /// Localized billed price for a plan, matching `PaywallView`'s
+    /// fallbacks so the two surfaces never disagree.
+    private func priceText(_ plan: Plan) -> String {
+        let localized = package(plan)?.localizedPriceString
+        switch plan {
+        case .annual:  return "\(localized ?? "$79.99") / year"
+        case .monthly: return "\(localized ?? "$9.99") / month"
         }
     }
 
@@ -59,7 +77,7 @@ struct PlanComparisonSheet: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(plan.headline)
                                     .font(PetaloTypography.Quiet.headline)
-                                Text(plan.price)
+                                Text(priceText(plan))
                                     .font(PetaloTypography.Quiet.body)
                                     .foregroundStyle(PetaloColors.Quiet.labelSecondary)
                                 Text(plan.sublabel)
@@ -92,6 +110,13 @@ struct PlanComparisonSheet: View {
             }
             .onAppear {
                 AnalyticsService.shared.track(.paywallPlansViewed)
+            }
+            .task {
+                do {
+                    offering = try await SubscriptionService.shared.loadOffering()
+                } catch {
+                    AnalyticsService.shared.capture(error: error)
+                }
             }
         }
         .presentationDetents([.medium])

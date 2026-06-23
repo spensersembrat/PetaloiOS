@@ -47,6 +47,14 @@ struct PaywallView: View {
     /// value framing per Flows §5.4).
     @State private var selectedPlan: Plan = .yearly
 
+    /// Whether this user can still get the yearly free trial. Apple grants
+    /// it once per subscription group per Apple ID, so a returning user who
+    /// already used it is ineligible — we must not advertise a trial the
+    /// payment sheet won't honor (Apple 2.1(b)). Optimistic until the async
+    /// eligibility check resolves so the first-run layout reserves the trial
+    /// framing.
+    @State private var yearlyEligibleForTrial = true
+
     /// Staggered entrance flags, mirroring the onboarding cadence.
     @State private var heroVisible = false
     @State private var plansVisible = false
@@ -100,6 +108,10 @@ struct PaywallView: View {
                 offering = try await SubscriptionService.shared.loadOffering()
             } catch {
                 AnalyticsService.shared.capture(error: error)
+            }
+            // Refine trial framing to this user's actual eligibility.
+            if let annual = offering?.annual?.storeProduct {
+                yearlyEligibleForTrial = await SubscriptionService.shared.isEligibleForIntroOffer(annual)
             }
             // Onboarding-style staggered reveal.
             withAnimation(.easeOut(duration: 0.5)) { heroVisible = true }
@@ -264,17 +276,17 @@ struct PaywallView: View {
         .buttonStyle(.plain)
     }
 
-    /// Right-side price. For yearly we lead with the per-month figure and
-    /// label it "billed annually" right underneath, so it's unmistakable
-    /// that the headline number is what she pays *per month* (charged once
-    /// a year) — not a monthly subscription.
+    /// Right-side price. The billed amount is always the most clear and
+    /// conspicuous element (Apple Review §3.1.2(c)). For yearly that means
+    /// the full annual charge leads in bold, and the calculated per-month
+    /// figure sits below it in a smaller, subordinate size.
     @ViewBuilder
     private func priceColumn(_ plan: Plan) -> some View {
         switch plan {
         case .monthly:
             HStack(alignment: .firstTextBaseline, spacing: 1) {
                 Text(priceText(.monthly))
-                    .font(PetaloTypography.Bloom.body(16).weight(.semibold))
+                    .font(PetaloTypography.Bloom.body(17).weight(.bold))
                     .foregroundStyle(mood.ink)
                 Text("/mo")
                     .font(PetaloTypography.Bloom.body(12).weight(.semibold))
@@ -283,16 +295,15 @@ struct PaywallView: View {
         case .yearly:
             VStack(alignment: .trailing, spacing: 1) {
                 HStack(alignment: .firstTextBaseline, spacing: 1) {
-                    Text(yearlyPricePerMonthText)
+                    Text(priceText(.yearly))
                         .font(PetaloTypography.Bloom.body(17).weight(.bold))
                         .foregroundStyle(mood.ink)
-                    Text("/mo")
+                    Text("/yr")
                         .font(PetaloTypography.Bloom.body(12).weight(.semibold))
                         .foregroundStyle(mood.inkSoft)
                 }
-                Text("billed annually")
-                    .font(.system(size: 10, weight: .semibold))
-                    .tracking(0.3)
+                Text("\(yearlyPricePerMonthText)/mo")
+                    .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(mood.inkSoft)
             }
         }
@@ -307,10 +318,10 @@ struct PaywallView: View {
     private var noPaymentDueToday: some View {
         HStack(spacing: 8) {
             Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 19, weight: .bold))
+                .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(.white)
             Text("No payment due today")
-                .font(PetaloTypography.Bloom.body(18).weight(.bold))
+                .font(PetaloTypography.Bloom.body(14).weight(.semibold))
                 .foregroundStyle(mood.ink)
         }
         .frame(maxWidth: .infinity)
@@ -405,11 +416,11 @@ struct PaywallView: View {
         case .monthly:
             return "Flexible, cancel any time"
         case .yearly:
-            // Per-month price now lives prominently in the price column,
-            // so the subtitle carries the annual total + trial terms.
+            // The billed annual total leads in the price column, so the
+            // subtitle carries the subordinate trial info only.
             return hasTrial(.yearly)
-                ? "3-day free trial, then \(priceText(.yearly))/yr"
-                : "\(priceText(.yearly)) per year"
+                ? "3-day free trial included"
+                : "Billed annually"
         }
     }
 
@@ -448,11 +459,21 @@ struct PaywallView: View {
     }
 
     private func hasTrial(_ plan: Plan) -> Bool {
-        guard let intro = package(plan)?.storeProduct.introductoryDiscount else {
-            // Default: yearly carries the trial (Tech §7.2); others don't.
-            return plan == .yearly
+        // Eligibility only gates the plan that carries the trial (yearly);
+        // a user who already used their one trial in the group can't get it
+        // again, so we must not advertise it to them (Apple 2.1(b)).
+        let eligible = (plan == .yearly) ? yearlyEligibleForTrial : true
+        guard let package = package(plan) else {
+            // Offering not loaded yet (or SDK unconfigured): optimistic
+            // default so the layout reserves the trial framing. Once the
+            // real product loads this re-evaluates against the actual offer.
+            return plan == .yearly && eligible
         }
-        return intro.paymentMode == .freeTrial
+        // Product is loaded — trust StoreKit, never the plan. A product with
+        // no free-trial introductory offer must NOT advertise a trial, or the
+        // marketed trial won't appear on the payment sheet (Apple 2.1(b)).
+        let productHasTrial = package.storeProduct.introductoryDiscount?.paymentMode == .freeTrial
+        return productHasTrial && eligible
     }
 
     private var ctaTitle: String {

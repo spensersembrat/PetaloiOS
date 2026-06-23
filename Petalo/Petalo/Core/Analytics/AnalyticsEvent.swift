@@ -44,11 +44,6 @@ public enum AnalyticsEvent {
     case onbPhotoIntroSkipTapped
     case onbFirstPhotoCaptured
     case onbFirstPhotoConfirmed
-    /// Fired when the rating-prompt screen's 3 s dwell completes and we
-    /// ask iOS to present the in-app review sheet. Whether the sheet is
-    /// actually shown is up to StoreKit (3-per-365-day cap), so this is
-    /// "asked", not "shown".
-    case onbReviewSheetRequested
     case onbCompleted
 
     // MARK: - Onboarding v2 (Prayer-Lock-modeled flow additions)
@@ -200,7 +195,6 @@ public enum AnalyticsEvent {
         case .onbPhotoIntroSkipTapped:     return "onb_photo_intro_skip_tapped"
         case .onbFirstPhotoCaptured:       return "onb_first_photo_captured"
         case .onbFirstPhotoConfirmed:      return "onb_first_photo_confirmed"
-        case .onbReviewSheetRequested:     return "onb_review_sheet_requested"
         case .onbCompleted:                return "onb_completed"
         case .onbAnimatedLogoViewed:       return "onb_animated_logo_viewed"
         case .onbPreMessageAdvanced:       return "onb_pre_message_advanced"

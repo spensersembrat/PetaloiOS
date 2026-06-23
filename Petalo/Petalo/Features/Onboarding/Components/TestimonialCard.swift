@@ -9,7 +9,7 @@
 //  Palette-aware
 //  -------------
 //  Comes in `.dark` and `.light` flavors. The midnightWarm-canvas
-//  callers (RatingPromptScreen, FinalSocialProofScreen) use `.dark`;
+//  callers (FinalSocialProofScreen) use `.dark`;
 //  cream/peach/sage callers (SocialProofPrimerScreen) use `.light`.
 //  Default is `.dark` to keep existing callers compiling unchanged.
 //

@@ -87,6 +87,11 @@ struct AppRouter: View {
             transition(to: .mainTabs)
             return
         }
+        // Even without the skip arg, if founder-supplied screenshot photos
+        // are bundled, seed them so the Timeline is populated for App Store
+        // screenshots on the normal route (e.g. an entitled user landing on
+        // Today). No-op in builds with no bundled `tl-` photos.
+        DebugSeeder.seedScreenshotPhotosIfPresent(in: modelContext)
         #endif
 
         await SubscriptionService.shared.refreshEntitlement()

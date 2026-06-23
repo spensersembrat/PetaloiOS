@@ -106,6 +106,16 @@ struct TimelineView: View {
                 if selectedAngle == .front {
                     if shouldShowFAB {
                         TakeThisWeekFAB(currentWeek: currentWeek, action: handleTakePhoto)
+                    } else {
+                        // This week's front photo is already captured, so the
+                        // primary "Take this week's" ritual CTA is satisfied.
+                        // Still offer a quieter "Take front" so the user can
+                        // always add another front photo (previously this
+                        // branch rendered nothing, leaving Front with no add
+                        // affordance at all).
+                        TakeAnglePhotoFAB(angle: .front) {
+                            handleTakeAnglePhoto(angle: .front)
+                        }
                     }
                 } else {
                     TakeAnglePhotoFAB(angle: selectedAngle) {
@@ -335,14 +345,14 @@ struct TimelineView: View {
     }
 
     private var photoGrid: some View {
-        let cols = [GridItem(.flexible(), spacing: PetaloSpacing.sm),
-                    GridItem(.flexible(), spacing: PetaloSpacing.sm),
-                    GridItem(.flexible(), spacing: PetaloSpacing.sm)]
+        let cols = [GridItem(.flexible(), spacing: PetaloSpacing.md),
+                    GridItem(.flexible(), spacing: PetaloSpacing.md),
+                    GridItem(.flexible(), spacing: PetaloSpacing.md)]
         return Group {
             if filteredPhotos.isEmpty {
                 emptyAngleState
             } else {
-                LazyVGrid(columns: cols, spacing: PetaloSpacing.md) {
+                LazyVGrid(columns: cols, spacing: PetaloSpacing.lg) {
                     ForEach(filteredPhotos) { photo in
                         NavigationLink {
                             SinglePhotoViewer(photo: photo) {
@@ -461,7 +471,7 @@ struct TimelineView: View {
     /// "scrub" only makes sense with a runway of weeks to walk through.
     private func bestScrubAngle() -> PhotoAngle {
         if photoCount(for: selectedAngle) >= 2 { return selectedAngle }
-        let richest = PhotoAngle.allCases
+        let richest = AngleSegmentedControl.displayedAngles
             .map { ($0, photoCount(for: $0)) }
             .max(by: { $0.1 < $1.1 })
         return richest?.0 ?? selectedAngle

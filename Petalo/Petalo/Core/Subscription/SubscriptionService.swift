@@ -203,6 +203,32 @@ public final class SubscriptionService: ObservableObject {
         return hasActiveEntitlement
     }
 
+    /// Whether *this* user is eligible for a product's introductory offer
+    /// (free trial / intro price). Apple grants intro offers **once per
+    /// subscription group, per Apple ID**, so a returning user who already
+    /// consumed the trial is ineligible — advertising trial copy to them
+    /// would promise something the StoreKit payment sheet won't honor
+    /// (Apple 2.1(b), the rejection this guards against).
+    ///
+    /// Returns `true` optimistically when the SDK is unconfigured (dev), the
+    /// status is `.unknown` (e.g. offline), so first-time layouts still
+    /// reserve the trial framing; returns `false` only when RevenueCat is
+    /// certain the user can't get the offer. The product-level "does this
+    /// product even have a trial" check still happens at the call site, so
+    /// `.noIntroOfferExists` collapses to `false` here too.
+    public func isEligibleForIntroOffer(_ product: StoreProduct) async -> Bool {
+        guard isConfigured else { return true }
+        let status = await Purchases.shared.checkTrialOrIntroDiscountEligibility(product: product)
+        switch status {
+        case .eligible, .unknown:
+            return true
+        case .ineligible, .noIntroOfferExists:
+            return false
+        @unknown default:
+            return true
+        }
+    }
+
     // MARK: - Plan info (Settings → Subscription)
 
     /// Friendly name for the plan the user is currently on — "Monthly",

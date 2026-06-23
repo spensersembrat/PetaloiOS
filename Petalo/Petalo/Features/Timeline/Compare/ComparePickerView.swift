@@ -203,7 +203,7 @@ struct ComparePickerView: View {
     /// order in `PhotoAngle.allCases` (front first).
     private func bestStartingAngle() -> PhotoAngle {
         let countsByAngle = angleCounts
-        return PhotoAngle.allCases
+        return AngleSegmentedControl.displayedAngles
             .max(by: { (countsByAngle[$0] ?? 0) < (countsByAngle[$1] ?? 0) })
             ?? .front
     }

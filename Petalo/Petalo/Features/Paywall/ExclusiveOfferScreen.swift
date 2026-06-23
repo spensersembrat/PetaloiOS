@@ -51,6 +51,15 @@ struct ExclusiveOfferScreen: View {
     @State private var isPurchasing = false
     @State private var purchaseError: String?
 
+    /// Whether this user can still get the free trial on the discounted
+    /// annual. The discount product shares the `Petalo1` subscription group
+    /// with the standard annual, and Apple grants the intro offer once per
+    /// group per Apple ID — so a user who already started the trial on the
+    /// standard plan is ineligible here. Optimistic until the async check
+    /// resolves; gating it prevents advertising a trial the sheet won't
+    /// honor (Apple 2.1(b)).
+    @State private var discountEligibleForTrial = true
+
     /// 10 minutes is Prayer Lock's empirically-tuned countdown window.
     /// Long enough that the user feels they have time, short enough that
     /// it pressures the decision.
@@ -76,6 +85,11 @@ struct ExclusiveOfferScreen: View {
                 countdownTimer
                 Spacer(minLength: PetaloSpacing.lg)
                 priceBlock
+                if discountHasTrial, !hasExpired {
+                    Spacer(minLength: PetaloSpacing.md)
+                    trialNote
+                        .padding(.horizontal, PetaloSpacing.screenHorizontal)
+                }
                 Spacer(minLength: PetaloSpacing.lg)
                 ctaStack
                     .padding(.horizontal, PetaloSpacing.screenHorizontal)
@@ -108,6 +122,10 @@ struct ExclusiveOfferScreen: View {
                 regularAnnualPriceText = standardAnnual.localizedPriceString
                 regularAnnualPriceValue = standardAnnual.storeProduct.price
             }
+            // Refine trial copy to this user's actual eligibility.
+            if let product = discountPackage?.storeProduct {
+                discountEligibleForTrial = await SubscriptionService.shared.isEligibleForIntroOffer(product)
+            }
         } catch {
             AnalyticsService.shared.capture(error: error)
         }
@@ -126,6 +144,18 @@ struct ExclusiveOfferScreen: View {
         regularAnnualPriceText ?? "$79.99"
     }
 
+    /// Discounted annual price broken down per month (e.g. "$3.33"),
+    /// formatted in the store's locale/currency. Falls back to the discounted
+    /// annual ÷ 12 baseline when the offering hasn't loaded yet.
+    private var offerPricePerMonthText: String {
+        if let product = discountPackage?.storeProduct,
+           let perMonth = product.pricePerMonth,
+           let formatted = product.priceFormatter?.string(from: perMonth) {
+            return formatted
+        }
+        return "$3.33"
+    }
+
     /// % saved vs the standard annual price, when both prices are known.
     private var savingsPercent: Int? {
         guard let offer = discountPackage?.storeProduct.price,
@@ -133,6 +163,35 @@ struct ExclusiveOfferScreen: View {
         let ratio = (1 - (offer / regular)) * 100
         let pct = Int(NSDecimalNumber(decimal: ratio).doubleValue.rounded())
         return pct > 0 ? pct : nil
+    }
+
+    /// Whether the discounted annual product carries a free-trial
+    /// introductory offer. Driven by the real StoreKit product so the copy
+    /// below can never promise a trial the payment sheet won't honor
+    /// (Apple 2.1(b)). Before the offering loads we optimistically assume a
+    /// trial so the layout reserves space; it self-corrects once loaded.
+    private var discountHasTrial: Bool {
+        guard let product = discountPackage?.storeProduct else { return true }
+        let productHasTrial = product.introductoryDiscount?.paymentMode == .freeTrial
+        return productHasTrial && discountEligibleForTrial
+    }
+
+    /// Trial length string (e.g. "3-day"), derived from the product's
+    /// introductory period when available, falling back to the planned
+    /// 3-day trial so copy renders before the offering loads.
+    private var trialLengthText: String {
+        guard let period = discountPackage?.storeProduct.introductoryDiscount?.subscriptionPeriod else {
+            return "3-day"
+        }
+        let unit: String
+        switch period.unit {
+        case .day:   unit = "day"
+        case .week:  unit = "week"
+        case .month: unit = "month"
+        case .year:  unit = "year"
+        @unknown default: unit = "day"
+        }
+        return "\(period.value)-\(unit)"
     }
 
     // MARK: - Anchor the expiry
@@ -278,6 +337,15 @@ struct ExclusiveOfferScreen: View {
                 .foregroundStyle(BloomMood.midnightWarm.inkSoft.opacity(0.6))
 
             VStack(alignment: .center, spacing: 4) {
+                if discountHasTrial {
+                    Text("\(trialLengthText.uppercased()) FREE TRIAL")
+                        .font(.system(size: 10, weight: .bold))
+                        .tracking(0.5)
+                        .foregroundStyle(PetaloColors.Bloom.gold)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(PetaloColors.Bloom.gold.opacity(0.15)))
+                }
                 Text(offerPriceText)
                     .font(.system(.largeTitle, design: .serif).weight(.bold))
                     .foregroundStyle(PetaloColors.Bloom.gold)
@@ -285,6 +353,9 @@ struct ExclusiveOfferScreen: View {
                     .font(.system(.caption2, design: .default).weight(.semibold))
                     .tracking(1.2)
                     .foregroundStyle(PetaloColors.Bloom.gold)
+                Text("\(offerPricePerMonthText)/mo")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(BloomMood.midnightWarm.inkSoft)
             }
         }
         .padding(.vertical, PetaloSpacing.md)
@@ -297,6 +368,32 @@ struct ExclusiveOfferScreen: View {
                         .stroke(PetaloColors.Bloom.gold.opacity(0.30), lineWidth: 1)
                 )
         )
+    }
+
+    // MARK: - Trial reassurance
+
+    /// Calm "no charge today" line shown only when the discounted product
+    /// actually carries a free trial. Mirrors the primary paywall's
+    /// "No payment due today" beat so the two surfaces stay consistent.
+    private var trialNote: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(PetaloColors.Bloom.gold)
+            Text("No charge today")
+                .font(PetaloTypography.Bloom.body(14).weight(.semibold))
+                .foregroundStyle(BloomMood.midnightWarm.ink)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, PetaloSpacing.sm)
+        .background(
+            Capsule()
+                .fill(Color.white.opacity(0.06))
+                .overlay(Capsule().stroke(PetaloColors.Bloom.gold.opacity(0.30), lineWidth: 1))
+        )
+        .transition(.opacity)
     }
 
     // MARK: - CTAs
@@ -319,6 +416,16 @@ struct ExclusiveOfferScreen: View {
                     .multilineTextAlignment(.center)
             }
 
+            // Apple Review §3.1.2(a) — auto-renew terms (incl. any free
+            // trial) visible without a tap, on every screen that can start
+            // a subscription.
+            Text(disclosureCopy)
+                .font(.system(size: 11))
+                .foregroundStyle(BloomMood.midnightWarm.inkSoft)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, PetaloSpacing.xs)
+                .padding(.top, 2)
+
             Button("No thanks") {
                 HapticEngine.shared.fire(.petalTapSecondary)
                 AnalyticsService.shared.track(.exclusiveOfferDismissed)
@@ -326,14 +433,40 @@ struct ExclusiveOfferScreen: View {
             }
             .buttonStyle(.petaloSecondary)
             .foregroundStyle(BloomMood.midnightWarm.inkSoft)
+
+            footerLinks
         }
+    }
+
+    /// Restore + legal links — §3.1.2(a) requires functional Terms/Privacy
+    /// links on subscription-purchase surfaces.
+    private var footerLinks: some View {
+        HStack(spacing: PetaloSpacing.md) {
+            Button("Restore") { Task { await restore() } }
+            Button("Privacy") { LegalLinks.open(LegalLinks.privacyPolicy) }
+            Button("Terms") { LegalLinks.open(LegalLinks.termsOfService) }
+        }
+        .font(.system(size: 12))
+        .foregroundStyle(BloomMood.midnightWarm.inkSoft)
+        .padding(.top, 2)
     }
 
     private var acceptTitle: String {
         if isPurchasing { return "Starting…" }
         if hasExpired { return "Continue to regular pricing" }
+        if discountHasTrial { return "Start free trial" }
         if let pct = savingsPercent { return "Claim \(pct)% off" }
         return "Claim this offer"
+    }
+
+    /// Auto-renew disclosure for the discounted annual. Leads with the
+    /// trial when present so the marketed trial matches the payment sheet.
+    private var disclosureCopy: String {
+        let base = "\(offerPriceText)/year. Renews automatically. Cancel anytime."
+        if hasExpired {
+            return "\(regularPriceText)/year. Renews automatically. Cancel anytime."
+        }
+        return discountHasTrial ? "\(trialLengthText) free trial, then \(base)" : base
     }
 
     private func handleAccept() {
@@ -379,6 +512,23 @@ struct ExclusiveOfferScreen: View {
         } catch {
             AnalyticsService.shared.capture(error: error)
             purchaseError = "Purchase didn't go through. Please try again."
+        }
+    }
+
+    /// Restore an existing entitlement (Apple requires this affordance on
+    /// purchase surfaces). On success, proceed via `onAccept`.
+    @MainActor
+    private func restore() async {
+        do {
+            let entitled = try await SubscriptionService.shared.restore()
+            if entitled {
+                onAccept()
+            } else {
+                purchaseError = "No active subscription found to restore."
+            }
+        } catch {
+            AnalyticsService.shared.capture(error: error)
+            purchaseError = "Restore failed. Please try again."
         }
     }
 }

@@ -2,7 +2,7 @@
 //  OnboardingFlow.swift
 //  Petalo — Features / Onboarding
 //
-//  v3 onboarding (Prayer-Lock-modeled pass). 30 sequential screens, plus
+//  v3 onboarding (Prayer-Lock-modeled pass). 29 sequential screens, plus
 //  a conditional ExclusiveOfferScreen owned by AppRouter (not this flow).
 //  Photo capture remains POST-paywall per product call; the "immediate
 //  value" beat in this flow is FirstLogScreen (a real shed log instead
@@ -21,7 +21,6 @@
 //    G. Loading theater               (1)   buildingPlan (transient)
 //    H. Personalized payoff           (2)   planMade, recoveryDate
 //    I. Immediate value               (1)   firstLog
-//    J. Rate                          (1)   ratingPrompt
 //    K. Commitment                    (2)   reminderSetup, commitmentLevel
 //    L. Notifications                 (1)   notificationsPermission
 //    M. Final social                  (1)   finalSocialProof
@@ -77,8 +76,6 @@ struct OnboardingFlow: View {
         case recoveryDate
         // I. Immediate value
         case firstLog
-        // J. Rate
-        case ratingPrompt
         // K. Commitment
         case reminderSetup
         case commitmentLevel
@@ -320,14 +317,6 @@ struct OnboardingFlow: View {
         case .firstLog:
             FirstLogScreen(
                 store: store,
-                onContinue: { advance(to: .ratingPrompt) },
-                onBack: back
-            )
-
-        // J. Rate ────────────────────────────────────────────────────────
-
-        case .ratingPrompt:
-            RatingPromptScreen(
                 onContinue: { advance(to: .reminderSetup) },
                 onBack: back
             )
